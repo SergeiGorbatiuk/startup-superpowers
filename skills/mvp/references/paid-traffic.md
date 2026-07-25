@@ -8,6 +8,10 @@ Paid traffic is a *distribution mechanism*: paying to put an experiment in front
 
 The MVP skill's standing view is that building is cheap and *audience is the scarce thing*. Paid traffic is one answer to "who will see this, and how" — the question that now matters more than "what will we build." It earns its place when manual, founder-driven reach (DMs, communities, a personal network) can't produce enough of the right eyeballs in reasonable time. It is not a first resort: if the founder can reach 30 of the exact right people directly, that is better signal, and free.
 
+**Check `startup/audience-map.md` before reaching for this, if it exists.** It turns "is reach the bottleneck?" from a judgement call into something checkable. Paid traffic is the right call when the map shows no organic channel with sufficient reach — every `## Channels` row is `ruled out`, or the active ones plainly can't deliver the numbers the success criteria need, or the `## Prospect List` is far too short. If the map still has unworked warm contacts or an active community the founder hasn't actually shown up in, those are better signal and free — say so first. The `first-users` skill owns that work.
+
+If there's no map, judge as before from what the founder tells you about their reach — and be more sceptical, not less. "I can't reach anyone" without any recorded attempt usually means organic reach was never tried, and paying for traffic to skip that step buys weak signal from strangers while leaving the cheaper, better signal on the table. Mention the `first-users` skill in that case. Don't gate on it.
+
 ## The channel is a contextual choice — do not default
 
 There is no right platform. The fit depends entirely on the product, the audience, and what's being tested. Reason it out per case; treat the following only as *illustrations of how to think*, never as a menu to pick from reflexively:

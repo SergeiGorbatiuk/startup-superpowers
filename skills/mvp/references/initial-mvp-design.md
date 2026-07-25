@@ -78,11 +78,21 @@ Then go to Step 2.
 
 ### Step 2 — Confirm distribution
 
-Before proposing a form, ask **one question**:
+**First, check `startup/audience-map.md`.** If it exists, read `## Channels` and `## Prospect List`. That file already answers most of this question, and it carries something this step has always needed and never had: **a real count of reachable people**. Ground the question in it rather than asking cold:
+
+> "Your audience map has {n} people in the prospect list and {channels} as active channels. Is that who this MVP goes in front of, or is there a different group?"
+
+Count the prospect rows. That number is the denominator for the success criteria in Step 6 — it is the difference between a bar calibrated against reality and one pulled from the air. Skip channels marked `ruled out`, and treat channels without a `*(verified)*` marker as untested.
+
+If this conversation surfaces a channel or a person the map doesn't have, add the row — but don't touch `## Log` or the frontmatter, which belong to the `first-users` skill.
+
+**If there is no audience map,** ask **one question**:
 
 > "Who exactly will you put this MVP in front of, and how will they encounter it? Be specific — 'post on Twitter' is not specific; 'DM 25 freelance designers from [named community] over two weeks' is."
 
 If the founder has a concrete answer, note it and proceed to Step 3. The distribution plan shapes form selection (if the audience is 30 people the founder can email directly, a concierge approach may beat a landing page) and it shapes the success criteria downstream (a "30 signups" bar is meaningless without knowing how many people it's calibrated against).
+
+If the founder has no real way to reach anyone, that's the actual blocker — not the form. Say so, and mention the `first-users` skill: it builds the reachable-audience list, which is a prerequisite for this MVP teaching anyone anything. Offer it; don't gate on it.
 
 If the founder can't name a concrete plan, flag it softly — this is not a gate:
 

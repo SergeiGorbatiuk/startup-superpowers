@@ -43,8 +43,15 @@ Each artifact type uses its existing frontmatter status field. Archiving means s
 | Competitors | `status` | `archived` | `active` (default when no status field exists) |
 | Interview scripts | `status` | `retired` (already exists) | `draft`, `ready` |
 | Interview analyses | — | Not archived; always kept as evidence | — |
+| Audience map | — | Not archived; edited in place (see below) | — |
 
 Interview analyses and transcripts are never archived — they are historical evidence. Even if the hypothesis they linked to is archived, the statements remain valid raw material for future synthesis.
+
+`startup/audience-map.md` is a single file rather than a directory, so it is never archived either — it is edited in place, and only when the pivot actually invalidates it. What matters is **which** core field changed:
+
+- **Audience / ICP changed** — this is the case that hurts. The channel table and most of the prospect list were built for people who are no longer the target. Walk the founder through it: which channels still reach the new audience, which prospects still fit, and which need to go. Anything carried over loses its `*(verified)*` marker — it was verified against a different group. Keep `## Log` untouched; what was tried and what it taught is history, and the lessons about *how* to reach people usually survive a change in *who*.
+- **Problem or Solution changed, Audience unchanged** — the map largely survives. Same people, same places, different pitch. Say so plainly rather than walking through it; a pivot conversation that questions things which clearly still hold erodes the founder's trust in the rest of the walk-through.
+- **`users_count`** — do not reset it as a matter of course. Existing users who fit the new direction still count; users acquired for a product that no longer exists do not. Ask, and record the reasoning in `## Log`.
 
 ---
 
@@ -58,7 +65,7 @@ Before diving into artifacts, give the founder a clear picture of what changed a
 
 ### Step 2 — Walk through each artifact type
 
-Process artifact types in this order: hypotheses, competitors, interview scripts. For each type, use the advisor's recommendations as a starting point, but apply your own judgment too — the advisor may have missed nuances.
+Process artifact types in this order: hypotheses, competitors, interview scripts, then the audience map (if it exists, and only when the pivot changed Audience/ICP — see the table above). For each type, use the advisor's recommendations as a starting point, but apply your own judgment too — the advisor may have missed nuances.
 
 **For each artifact file flagged by the advisor:**
 

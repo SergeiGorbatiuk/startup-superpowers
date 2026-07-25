@@ -49,6 +49,19 @@ Format: YAML frontmatter with `type` (direct/indirect) and `url` (competitor's w
 
 When the founder mentions a competitor or asks about the competitive landscape, read the competitors folder for context. To add or update a competitor, follow the file conventions and get confirmation before writing.
 
+## Audience map
+
+Where the target audience actually spends their time, which people can be reached right now, and what has already been tried to reach them. Lives in `startup/audience-map.md`, owned by the `first-users` skill.
+
+Format: YAML frontmatter with `version`, `last_updated`, and `users_count` (real users — not signups), an H1 heading, then `## Where They Spend Their Day` (buyer-day audit bullets), `## Channels` (table with a status of candidate/active/ruled out), `## Prospect List` (table of named people with a current ask of interview/survey/user), and an append-only `## Log`. Entries confirmed by real contact with real people may carry a `*(verified)*` marker; absence means unverified.
+
+**This file is shared.** It exists so that "where are my people, and who can I reach?" is answered once instead of separately by every skill that needs it:
+
+- `interviews`, `surveys`, and `mvp` **read** `## Where They Spend Their Day`, `## Channels`, and `## Prospect List`, and may update a channel or prospect status or add a row. They must never read or write `## Log` or the frontmatter, and must work normally when the file doesn't exist yet.
+- `first-users` owns `users_count` and `## Log`, and is the only skill that writes them.
+
+When the founder asks how to get users or customers — or asks for a marketing, sales, or go-to-market plan — invoke the `first-users` skill. Acquisition moves belong in `plan.md` via `whats-next`; `first-users` does not write the plan.
+
 ## Agent role briefs
 
 Reusable subagent instructions live in `agents/*.md`. Treat those files as **portable role briefs**, not as guaranteed registered platform agents.
@@ -95,6 +108,7 @@ opted_out: false
 | `first-interview-analyzed` | first `startup/interviews/*.md` analysis written |
 | `mvp-designed` | first `startup/mvp-plan.md` written |
 | `market-brief-done` | first `startup/market-brief.md` written |
+| `first-user-acquired` | `users_count` in `startup/audience-map.md` first reaches 1 or more |
 
 **The invite** — one warm, milestone-specific sentence tied to the win the founder just got, then the link, then the opt-out clause:
 

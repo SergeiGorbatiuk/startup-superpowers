@@ -16,6 +16,7 @@ startup/
 ├── competitive-landscape.md   # Competitor map: table + positioning paragraph
 ├── competitor-watch.md        # Rolling digest of what changed at each watch pass
 ├── mvp-plan.md                # MVP experiment plan, success criteria, results log
+├── audience-map.md            # Where your audience is, who you can reach, what you've tried
 ├── competitors/
 │   └── {slug}.md              # One file per competitor
 ├── hypotheses/
@@ -36,7 +37,7 @@ Files appear as you go — a fresh project starts with just `core.md` and `plan.
 
 ## Who writes what
 
-Each skill owns its corner of the workspace: `/competitors` manages `competitors/` and the landscape files, `/hypotheses` manages `hypotheses/`, `/interviews` manages scripts, transcripts, and analyses, and so on. Two rules hold everywhere:
+Each skill owns its corner of the workspace: `/competitors` manages `competitors/` and the landscape files, `/hypotheses` manages `hypotheses/`, `/interviews` manages scripts, transcripts, and analyses, and so on. A few files are deliberately shared — [`audience-map.md`](/skills/first-users) is owned by `/first-users` but read by `/interviews`, `/surveys`, and `/mvp`, so who you can reach is worked out once rather than re-answered per skill. Two rules hold everywhere:
 
 - **The plan is only ever changed by `/whats-next`.** Other skills report progress; the planner decides what it means for your direction.
 - **The advisor proposes before it writes.** You'll always see what's about to be saved and confirm it first (with one documented exception — the [competitor watch pass](/skills/competitors#watch-keeping-the-landscape-current), which batches its updates and recaps them instead).

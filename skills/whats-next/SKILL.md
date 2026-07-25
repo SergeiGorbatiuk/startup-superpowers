@@ -37,6 +37,8 @@ Start with a quick orientation. Only escalate to a full reassessment if the plan
 
 Read `startup/plan.md` and `startup/core.md`. List the artifact directories (`hypotheses/`, `competitors/`, `interview-scripts/`, `interviews/`) to get a sense of what exists and what's changed. Also read the `## Next Action` sections from `startup/hypotheses/*.md` — these are the per-assumption validation moves written by the last hypothesis assessment.
 
+If `startup/audience-map.md` exists, read its frontmatter `users_count`. It is the fastest read on where the project actually stands: a project with real users is in a different conversation from one with none, however much research sits behind it.
+
 Then orient the user across **two altitudes**, so the strategic and the tactical don't compete:
 
 - **Strategic (from `plan.md`):** the `## Current Focus` — the milestone-level thing the project is working toward.
@@ -45,6 +47,8 @@ Then orient the user across **two altitudes**, so the strategic and the tactical
 Phrase it as both, e.g.: *"Strategically you're on {Current Focus}. The sharpest concrete move right now is {next action from hypothesis X}."* If the user completed something since last time, check it off in `plan.md`. Offer to jump into whatever the current focus or the next action points to.
 
 If the sharpest move is stalled on slow feedback — interviews scheduled but not yet done, and a `#solution`, `#willingness_to_pay`, or `#urgency` hypothesis is waiting on them — consider surfacing a cheap parallel behavioral test (a fake door or a small paid-traffic run) as the concrete move, and point the founder at the `mvp` skill to shape it. Offer it; never force it. This is a conversational nudge, not a plan change.
+
+If the project has research and artifacts but no reachable audience — no `audience-map.md`, or one with an empty prospect list — and especially if an MVP already exists with nobody in front of it, the sharpest concrete move is usually getting real people to reach, not more analysis. Point the founder at the `first-users` skill. Same rule: offer it, don't force it.
 
 Keep this lightweight: read the `## Next Action` sections that already exist on disk — do **not** dispatch the `hypotheses-manager` just to refresh them. Those sections are refreshed during full reassessments and after interview analysis, which is where assessments belong.
 
@@ -78,6 +82,7 @@ Read these files and collect their contents:
 - All `.md` files in `startup/interviews/` (if any, excluding `transcripts/`)
 - `startup/mvp-plan.md` (if it exists)
 - All `.md` files in `startup/surveys/` (if any)
+- `startup/audience-map.md` (if it exists)
 
 **Step 2 — Dispatch the subagent:**
 
@@ -109,6 +114,9 @@ Assess the current state of this startup project and recommend updates to the pl
 
 ## Surveys (startup/surveys/)
 {for each file: filename + full contents, or "No survey files yet."}
+
+## Audience map (startup/audience-map.md)
+{full contents, or "No audience map yet — the founder has no recorded way to reach their audience."}
 ```
 
 **Step 3 — Present recommendations:**

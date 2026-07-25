@@ -73,7 +73,13 @@ Confirm the selection before moving on. Cap at 4–5 hypotheses maximum — more
 
 ### Step 3 — Distribution channel
 
-Ask:
+**First, check `startup/audience-map.md`.** If it exists, read `## Channels` and `## Prospect List` — the founder has already worked out where their audience is reachable, and asking again wastes their time and invites a vaguer answer than the one on file. Lead with what's there instead:
+
+> "Your audience map has {channels}, and {n} people in the prospect list. Which of these can you realistically post this survey to?"
+
+Note the `Status` column: skip anything marked `ruled out` unless the founder brings it up, and treat entries without a `*(verified)*` marker as untested guesses rather than known-good channels. If the map is thin or clearly stale for this purpose, ask the question below to extend it.
+
+**If there is no audience map,** ask directly:
 
 > "Where can you actually reach people who match your target audience — specific communities, channels, email lists, Slack groups, subreddits, or other places?"
 
@@ -90,6 +96,8 @@ Once they have a plausible channel, ask the follow-up:
 > "What could you offer respondents to make it worth their time — sharing the results back, a link to your product, a small incentive, or something else?"
 
 Wait. Capture both the distribution plan and the respondent value prop. These go into the survey file.
+
+**Write back to the audience map.** If `startup/audience-map.md` exists and this conversation surfaced a channel that isn't in `## Channels`, add it as a row with `candidate` status. Don't touch `## Log` or the frontmatter — those belong to the `first-users` skill. If no map exists and the founder named real channels, mention that the `first-users` skill can capture them so the next survey, interview round, or MVP launch starts from them instead of re-deriving them. Offer; don't insist.
 
 ---
 
