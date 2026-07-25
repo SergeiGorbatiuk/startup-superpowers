@@ -1,6 +1,6 @@
 {
   "name": "startup-superpowers",
-  "description": "A local-first startup advisor that guides founders through idea validation, competitors research, hypotheses generation, MVP/prototype design, and more.",
+  "description": "A local-first startup advisor that guides founders through idea validation, competitors research, hypotheses generation, MVP/prototype design, getting the first users, and more.",
   "version": "1.1.0",
   "author": {
     "name": "Sergei Gorbatiuk",
@@ -19,6 +19,10 @@
     "surveys",
     "mvp",
     "prototype",
-    "validation"
+    "validation",
+    "first-users",
+    "acquisition",
+    "traction",
+    "go-to-market"
   ]
 }

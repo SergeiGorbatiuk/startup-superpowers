@@ -84,6 +84,8 @@ Then go to Step 2.
 
 Count the prospect rows. That number is the denominator for the success criteria in Step 6 — it is the difference between a bar calibrated against reality and one pulled from the air. Skip channels marked `ruled out`, and treat channels without a `*(verified)*` marker as untested.
 
+If this conversation surfaces a channel or a person the map doesn't have, add the row — but don't touch `## Log` or the frontmatter, which belong to the `first-users` skill.
+
 **If there is no audience map,** ask **one question**:
 
 > "Who exactly will you put this MVP in front of, and how will they encounter it? Be specific — 'post on Twitter' is not specific; 'DM 25 freelance designers from [named community] over two weeks' is."

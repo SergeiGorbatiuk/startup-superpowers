@@ -14,11 +14,12 @@ A local-first idea-validation co-pilot for Claude Code. It guides founders throu
 
 A Claude Code plugin that turns idea-validation work into a conversation with a thoughtful co-founder — one that takes notes, runs research in the background, and never loses track of what you decided three weeks ago.
 
-It is opinionated about *evidence before commitment*: discover competitors before sizing the market, write down hypotheses before doing interviews, run interviews before designing surveys, learn from real conversations before building an MVP.
+It is opinionated about *evidence before commitment*: discover competitors before sizing the market, write down hypotheses before doing interviews, run interviews before designing surveys, learn from real conversations before building an MVP, and get the thing in front of real people instead of planning how you might.
 
 **Key features:**
 
-- **[Seven skills, one workflow](https://docs.startupsuperpowers.io/skills/overview)** — `/whats-next`, `/competitors`, `/market-research`, `/hypotheses`, `/interviews`, `/surveys`, `/mvp`. Use them through a guided plan or à la carte.
+- **[Eight skills, one workflow](https://docs.startupsuperpowers.io/skills/overview)** — `/whats-next`, `/competitors`, `/market-research`, `/hypotheses`, `/interviews`, `/surveys`, `/mvp`, `/first-users`. Use them through a guided plan or à la carte.
+- **[Getting your first users](https://docs.startupsuperpowers.io/skills/first-users)** — the part most validation tools skip. Map where your audience actually spends their time, build a list of people you can genuinely reach, and work the unscalable plays that land the first ten.
 - **[All state on disk](https://docs.startupsuperpowers.io/concepts/workspace)** — every artifact is a markdown file under `startup/` in your project. No accounts, no database, no SaaS lock-in.
 - **[Bias-isolated analysis](https://docs.startupsuperpowers.io/concepts/advisor)** — interview analysis, hypothesis assessment, and plan recommendations each run in isolation, reasoning on the files, not on your in-chat enthusiasm.
 - **[Evidence → next move](https://docs.startupsuperpowers.io/concepts/evidence-graph)** — every hypothesis assessment yields the smallest observable next validation action, biased toward a real user-facing step instead of yet another research backlog.
