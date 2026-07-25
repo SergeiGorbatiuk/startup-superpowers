@@ -28,20 +28,19 @@ Start with people you already know or have found online. This is the highest-lev
 
 This approach is inspired by Justin Jackson's [Write 100 emails to people you know](https://justinjackson.ca/100-emails), in which he credits personal outreach with landing Transistor's first 10 customers.
 
-### Step 1 — Build a prospect list
+### Step 1 — Get the prospect list
 
-Ask the founder to open a notes app, spreadsheet, or blank doc and start listing names. Prompt them with:
+**Read `startup/audience-map.md`.** Its `## Prospect List` is the shared list of named, reachable people, and it is not specific to interviews — the same list serves survey distribution and MVP launches, with each row's `Ask` column recording what the founder currently wants from that person. Pull the rows whose `Ask` is `interview`, plus anything at `open` status that would fit.
 
-- Who do you follow online who fits your target profile?
-- Who have you worked with, hired, or been on a team with who matches this segment?
-- Who do you know from communities, Slack groups, Discord servers, or industry events?
-- Who has complained about this problem in public (a tweet, a forum post, a Reddit thread)?
+Rows already at `done` are worth a second look: someone who gave up twenty minutes once is often willing again, and they're warmer than anyone new.
 
-The goal is 10–20 names to start. They don't all need to be warm contacts — someone whose work the founder follows counts, as long as there's a genuine connection point to reference.
+**If there is no audience map, or the list is too thin to work with,** don't build one here — that's what the `first-users` skill does, and duplicating it would mean two lists drifting apart. Say so and hand off:
 
-If they're struggling to get past 2–3 names, that itself is worth noting:
+> "Finding people to talk to is the same problem as finding your first users, so it's worth building the list once and reusing it. The `first-users` skill does that — it'll map where your audience actually spends their time and get you to 10–20 names. Want to do that first, then come back and start booking calls?"
 
-> "Having trouble filling this list suggests you may not yet be embedded in the communities where your target customers hang out. Worth spending some time there — not just to find interviewees, but because it's where you'll pick up real signal about the problem."
+If the founder would rather just name two or three people right now and get moving, do that — momentum beats completeness. Add them to the map's `## Prospect List` with `Ask: interview`, creating the file if needed, so the work isn't lost.
+
+**Write back as you go.** When an interview gets scheduled or completed, update that person's `Status` in the map. Don't touch `## Log` or the frontmatter — those belong to `first-users`.
 
 ### Step 2 — Write a short, personal email
 
@@ -79,4 +78,6 @@ Once the founder has 3–5 people scheduled:
 - Return to the `interviews` skill to prep the script and run the sessions
 - After each interview, bring the transcript (or recollection) back to analyze and update hypotheses
 
-Keep the prospect list alive — add names as you find them. The goal isn't to do 100 outreach emails at once; it's to always have a short list of people to reach out to next.
+Keep the prospect list in `startup/audience-map.md` alive — add names as you find them, and keep statuses current. The goal isn't to do 100 outreach emails at once; it's to always have a short list of people to reach out to next.
+
+If the founder is running out of people to talk to, that's the `first-users` skill's territory rather than something to solve here — it carries the plays for reaching people beyond the immediate network.

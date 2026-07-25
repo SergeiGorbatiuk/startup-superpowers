@@ -203,6 +203,27 @@ Ask the founder (one question, wait for response):
 
 ---
 
+## Step 6b — Audience and users intake
+
+Ask the founder (one question, wait for response):
+
+> "Do you already have any way to reach your target audience — an email list, a waitlist, a community you're active in, an audience of your own — or any people already using this?"
+
+Founders arriving with existing progress very often have some of this already, and it's the single most valuable asset they bring. Re-eliciting it three skills later wastes it.
+
+**If yes:** capture it into `startup/audience-map.md` rather than leaving it in the conversation. A minimal map is fine — the point is that nothing is lost:
+
+- Channels they named → `## Channels` rows. Mark a channel `*(verified)*` only if they've actually reached real people through it, which for an existing list or active community they usually have.
+- Specific people they can contact → `## Prospect List` rows, first name plus initial or a public handle only.
+- Anything they've already tried, and how it went → a dated `## Log` entry.
+- **Real users** → `users_count`. Ask directly and count honestly: people actively using it, not signups or waitlist size. A 400-person waitlist with nobody using anything is `users_count: 0` and a strong channel — record it that way, and say why, because the distinction shapes every recommendation that follows.
+
+Follow the conventions in the `first-users` skill. If the founder has a lot here and wants to work through it properly, hand off to that skill instead of compressing it into onboarding.
+
+**If no:** continue. Note it — "no way to reach the audience yet" is usually a plan step.
+
+---
+
 ## Step 7 — Plan proposal
 
 Assess the founder's actual state from what you've read and what came out of the intake questions. Propose a plan that reflects where they actually are — not where a brand new founder would be.
@@ -212,6 +233,7 @@ Assess the founder's actual state from what you've read and what came out of the
 - Landing page live → `[x]`
 - Known competitors saved → `[x]` if stubs were created in Step 5
 - Customer interviews done → `[x]` if the founder said yes in Step 6 (even if not yet analyzed)
+- Audience reachable → `[x]` if Step 6b produced real channels or a prospect list
 
 **Set Current Focus** to the real next milestone — not "define your idea."
 
@@ -223,6 +245,7 @@ Apply lean startup thinking to decide what comes next. The core question: **what
 2. **Hypotheses** — are the key assumptions surfaced as testable statements? Formalizing hypotheses gives interviews a clear focus — each conversation tests something specific instead of being open-ended.
 3. **Customer discovery** — has the founder talked to potential customers? Even 3–4 short conversations tend to reveal something surprising. If interviews happened but aren't analyzed, analysis is the next step.
 4. **Synthesis** — what was learned, does the direction hold?
+5. **Reach and first users** — can the founder actually get in front of anyone? A founder with a built product, or with an existing audience they've never asked, is often blocked here rather than anywhere upstream. If Step 6b turned up nothing, building the reachable-audience list may be the real next step regardless of where they sit in this list.
 
 Skip steps the founder has clearly completed. If they've already done customer interviews, don't suggest "discover competitors" as the next step just because it's earlier in the progression — meet them where they are.
 

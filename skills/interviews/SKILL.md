@@ -69,6 +69,8 @@ references/finding-interviewees.md
 
 The reference file's instructions take over from this point.
 
+It reads the shared prospect list from `startup/audience-map.md` rather than building its own — finding interviewees and finding first users are the same problem, so the list is built once and reused. If there's no map yet, the reference hands off to the `first-users` skill, which owns it. Don't build a parallel list here.
+
 ---
 
 ## When no scripts exist

@@ -51,6 +51,7 @@ The repo root is the plugin. The target project — where a founder actually wor
 │   ├── validate-interview-scripts-md.mjs # PostToolUse: checks interview script .md file conventions
 │   ├── validate-interview-md.mjs         # PostToolUse: checks interview analysis .md file conventions
 │   ├── validate-mvp-plan-md.mjs          # PostToolUse: checks startup/mvp-plan.md conventions
+│   ├── validate-audience-map-md.mjs      # PostToolUse: checks startup/audience-map.md conventions
 │   └── validate-surveys-md.mjs           # PostToolUse: checks survey .md file conventions
 └── skills/
     ├── using-startup-superpowers/
@@ -89,13 +90,18 @@ The repo root is the plugin. The target project — where a founder actually wor
     │   └── references/
     │       ├── initial-survey-questions.md # Layer 2: first-time survey drafting
     │       └── tally-survey.md           # Layer 2: Tally-backed survey flow
-    └── mvp/
-        ├── SKILL.md                      # MVP skill (Layer 1)
+    ├── mvp/
+    │   ├── SKILL.md                      # MVP skill (Layer 1)
+    │   └── references/
+    │       ├── initial-mvp-design.md     # Layer 2: first-time MVP design
+    │       ├── scaffold-and-deploy.md    # Layer 2: scaffold + deploy workflow
+    │       ├── fake-door.md              # Layer 2 (knowledge): when/how to use a fake door
+    │       └── paid-traffic.md           # Layer 2 (knowledge): small paid-traffic experiments
+    └── first-users/
+        ├── SKILL.md                      # First-users skill (Layer 1): acquisition + audience map
         └── references/
-            ├── initial-mvp-design.md     # Layer 2: first-time MVP design
-            ├── scaffold-and-deploy.md    # Layer 2: scaffold + deploy workflow
-            ├── fake-door.md              # Layer 2 (knowledge): when/how to use a fake door
-            └── paid-traffic.md           # Layer 2 (knowledge): small paid-traffic experiments
+            ├── initial-audience-map.md   # Layer 2: first-time audience map creation
+            └── plays.md                  # Layer 2 (knowledge): stage-appropriate acquisition plays
 ```
 
 **Runtime (target project):**
@@ -117,13 +123,14 @@ startup/                                  # All founder-facing state lives here
 │   ├── {slug}.md                         # One analysis file per interview
 │   └── transcripts/
 │       └── {slug}.md                     # Raw transcript or recollection, paired slug
+├── audience-map.md                       # Where the audience is reachable, who to contact, what was tried (owned by first-users; read by interviews/surveys/mvp)
 ├── research/
 │   └── {slug}.md                         # Raw research summaries saved after web-researcher runs
 └── .superpowers/
     └── feedback.md                       # Feedback-invite ledger (opt-out flag + invited milestones; created lazily)
 ```
 
-> Note: the `surveys/` and `mvp/` skills and their hooks are present in the plugin but not yet documented in the per-system sections below. Surveys and MVP runtime artifacts (`startup/surveys/*.md`, `startup/mvp-plan.md`) are implied by the hook checks. The `mvp` skill also carries two Layer 2 *knowledge* references — `fake-door.md` and `paid-traffic.md` — that the agent draws on contextually (not workflows). Awareness of these behavioral techniques is seeded in the Layer 0 `using-startup-superpowers` skill and in the `hypotheses-manager` next-action logic, so the agent can suggest them proactively; their results reuse `startup/mvp-plan.md`.
+> Note: the `surveys/` and `mvp/` skills and their hooks are present in the plugin but not yet documented in the per-system sections below (`first-users` is documented — see "First users system"). Surveys and MVP runtime artifacts (`startup/surveys/*.md`, `startup/mvp-plan.md`) are implied by the hook checks. The `mvp` skill also carries two Layer 2 *knowledge* references — `fake-door.md` and `paid-traffic.md` — that the agent draws on contextually (not workflows). Awareness of these behavioral techniques is seeded in the Layer 0 `using-startup-superpowers` skill and in the `hypotheses-manager` next-action logic, so the agent can suggest them proactively; their results reuse `startup/mvp-plan.md`.
 
 ---
 
@@ -168,6 +175,7 @@ Plugin-wide ground rules live in `skills/using-startup-superpowers/SKILL.md` as 
 - The source of truth for the project definition (`core.md`) and how to update it
 - The plan system (`plan.md`) and that `whats-next` manages it
 - The competitors, hypotheses, and interview-scripts folder systems
+- The audience map (`audience-map.md`) and its consumer contract — which sections other skills may read and write, and that `first-users` alone owns `users_count` and `## Log`
 - That `web-researcher` is available as a general-purpose research tool, and that research summaries go to `startup/research/`
 
 This replaces the earlier pattern of writing `startup/AGENTS.md` and injecting a reference into project-root `CLAUDE.md` during initialization. The skill-based pattern works identically across Claude Code, Codex, and Cursor (all three discover skills by description match), so the plugin stays harness-neutral.
@@ -593,6 +601,92 @@ A bias-isolated agent dispatched by the `interviews` skill (after a transcript i
 
 ---
 
+## First users system
+
+### Storage format
+
+Where the audience is reachable, who can be contacted, and what has been tried lives in a single file: `startup/audience-map.md`. Created lazily on first need — not part of initial scaffolding. An empty map on day zero is noise.
+
+**`startup/audience-map.md`**:
+```markdown
+---
+version: 1
+last_updated: 2026-07-25
+users_count: 3
+---
+
+# Audience Map — {Project Name}
+
+## Where They Spend Their Day
+
+- **Email habit:** checks twice a day, phone-first
+- **Discovery habit:** asks peers for recommendations *(verified)*
+
+## Channels
+
+| Channel | Why it fits | Status |
+|---|---|---|
+| NARPM forums | where the pain gets posted | active |
+| Cold email | buyer is phone-first | ruled out |
+
+## Prospect List
+
+| Person | Source | Ask | Status | Notes |
+|---|---|---|---|---|
+| J. (ex-colleague) | warm | interview | done | intro'd me to M. |
+
+## Log
+
+### 2026-07-20
+
+Flew to Denver. 4 no-shows, 1 closed. Trade-show floor beat 3 weeks of email.
+```
+
+**Frontmatter:** `version` (number), `last_updated` (ISO date), `users_count` (number — **real users**, not signups or waitlist entries; drives stage routing and the `first-user-acquired` feedback milestone).
+
+**Sections:**
+- `## Where They Spend Their Day` — the buyer-day audit, as open-ended `- **Key:** Value` bullets (same convention as `core.md`'s `## Core`)
+- `## Channels` — table: Channel | Why it fits | Status, where status is `candidate` / `active` / `ruled out`. **Ruled-out channels keep their row** — knowing a channel doesn't reach this buyer is a finding
+- `## Prospect List` — table: Person | Source (`warm`/`2nd-degree`/`community`/`event`/`cold`) | Ask (`interview`/`survey`/`user`, the *current* ask) | Status (`open`/`contacted`/`replied`/`scheduled`/`done`/`declined`/`no-response`) | Notes. Soft cap ~50 rows. PII convention: first name plus initial, or a public handle
+- `## Log` — append-only dated entries: what was tried, what it taught
+
+**The `verified` marker.** Bullets and channels confirmed by real contact with real people may carry `*(verified)*`. Absence means unverified — an assumption, whether it came from web research or the founder's own confident belief. A single marker rather than a source taxonomy: "has anyone checked" matters, "where did the belief come from" mostly doesn't.
+
+**The consumer contract.** This is the artifact's reason for existing — three flows used to independently ask the founder "where can you reach people?" and write the answer into three different files (`finding-interviewees.md` Step 1, `initial-survey-questions.md` Step 3, `initial-mvp-design.md` Step 2), none reading the others.
+
+- `interviews`, `surveys`, and `mvp` **read** `## Where They Spend Their Day`, `## Channels`, and `## Prospect List`, and may update a status or add a row. They never read or write `## Log` or the frontmatter, and **must degrade gracefully** — behaving exactly as before when no map exists.
+- `first-users` owns `users_count` and `## Log`.
+- `first-users` does **not** write `plan.md`. Acquisition moves reach the plan through `whats-next`, preserving single ownership of the plan.
+
+A PostToolUse hook (`validate-audience-map-md.mjs`) checks conventions and nudges but never blocks writes.
+
+### `first-users` skill
+
+Owns getting the first real users. Its description deliberately triggers on the broad asks — "marketing plan", "sales plan", "go-to-market" — so founders using those words land here, then narrows honestly rather than refusing or producing a generic strategy document.
+
+The skill (Layer 1) handles:
+- Routing to `references/initial-audience-map.md` (Layer 2) when no map exists
+- Routing to `references/plays.md` (Layer 2) for stage-appropriate tactics when it does
+- Recording results inline: appending to `## Log`, updating prospect and channel statuses, adjusting `users_count`, routing hypothesis implications through the `hypotheses` skill
+- The **outbound gate** — what must be true before volume tooling helps (a pitch that converted by hand, ~10–20 customers, a clear read on what resonates). Kept in `SKILL.md` rather than a reference, and carrying no vendor names: named third-party tools are the fastest-rotting content in any skill file, and outbound past the first ten belongs to a future GTM skill
+- Outreach copy rules, also in `SKILL.md` since they apply to warm intros, community messages, and cold outreach alike
+- Two guardrails: **honest counting** (`users_count` is real users, and every routing decision depends on it) and the **network false-positive** (network-sourced traction is correct at stage 1–3 but is not evidence strangers will buy — this gives the `BACKLOG.md` false-positive item a partial home without needing a founder-profile artifact)
+- The **graduation ramp**, documented as judgment rather than built: table up to ~50 rows, then one file per person under `startup/prospects/{slug}.md` (matching the competitors/hypotheses convention), then an honest "you need a real tool now"
+
+**The staged frame** is the skill's spine, derived from `users_count` at routing time and deliberately **not stored** — a stored copy would drift from the count it came from:
+
+| Stage | `users_count` | Where users come from | What's premature |
+|---|---|---|---|
+| 1–3 | 0–3 | Personal network, people one intro away | Everything else |
+| 4–10 | 4–9 | Unscalable plays, done by the founder personally | Automation, sequencers, lead databases |
+| 10–50 | 10+ | A repeatable pitch exists — volume tooling earns its place | — |
+
+`references/plays.md` carries the tactics for stages 1–3 (working the network, asking for introductions that actually happen, the personal email) and 4–10 (showing up in person, small industry events, micro events, going where the pain is already public, non-pitch framings with an explicit honesty rule, giving something specific before asking). Sources are attributed in the file: a Y Combinator talk on getting the first 10 customers, plus Justin Jackson's 100-emails piece.
+
+`references/initial-audience-map.md` seeds the map from `market-research.md`'s `## Buying Behavior` and `## Customer Segments` when they exist, then asks the founder to **correct** the draft rather than approve it — correcting something wrong is easier than answering from a blank page, and the disagreement is what surfaces the founder's lived knowledge of the space.
+
+---
+
 ## Research archive
 
 Raw research summaries from `web-researcher` runs are saved to `startup/research/` by the calling skill. This preserves expensive research for future reference and avoids re-running searches.
@@ -639,7 +733,8 @@ A bias-isolated assessment agent dispatched by the `whats-next` skill to evaluat
 **Tools:** `Read`
 
 **Key instructions in the agent definition:**
-- Reads all project state (core.md, plan.md, hypotheses, competitors, mvp-plan.md, surveys) and evaluates evidence independently
+- Reads all project state (core.md, plan.md, hypotheses, competitors, mvp-plan.md, surveys, audience-map.md) and evaluates evidence independently
+- Treats **reach as a first-class blocker**, not a research gap. A project can hold solid research, hypotheses, and even a live MVP while having no way to put any of it in front of a human; recommending more upstream work there feels productive and teaches nothing. Its milestone vocabulary gains a **"First users — acquire & learn"** milestone (7), non-sequential with the MVP milestone since reach is often the blocker *on* it. Steps at that milestone must name specific people or places — "do outreach" is not a step. It also respects `ruled out` channels and flags when confirmation of a `#willingness_to_pay` hypothesis rests entirely on warm contacts
 - Applies lean startup methodology pragmatically: problem-solution fit, customer discovery, build-measure-learn — including the *back half* of the loop once an MVP exists (get it in front of users, measure against the plan's success criteria, then persevere / iterate the experiment / pivot). Its milestone vocabulary extends past "synthesis + next direction" to an "MVP — measure & learn" milestone, so post-MVP reassessments still produce a concrete short-horizon next step rather than running dry
 - Assesses whether plan steps are actually done based on artifact substance, not just existence
 - Detects pivots: when foundational core.md fields (Audience/ICP, Problem, Solution) changed substantially since the last assessment, includes an Artifact Relevance section recommending keep/reframe/archive per artifact
@@ -654,7 +749,7 @@ The plugin's only feedback mechanism. There is **no telemetry** — nothing is s
 
 - **Single source of truth:** the protocol lives in `skills/using-startup-superpowers/SKILL.md` (Layer 0, always in context) — ledger location/format, the read-before-invite rule, opt-out handling, the link template + `FORM_ID`, the stage-tag list, and the copy pattern.
 - **Ledger:** `startup/.superpowers/feedback.md` — frontmatter `opted_out` (boolean) plus an append-only list of `{stage-tag} — invited {date}` lines. Presence of a tag = already offered; the "first time only" behavior falls out of this with no counting. Created lazily on first invite. No hook validates it.
-- **Milestones / stage tags:** `competitors-done` (first `competitive-landscape.md`), `first-interview-analyzed` (first `interviews/*.md`), `mvp-designed` (first `mvp-plan.md`), `market-brief-done` (first `market-brief.md`). Each milestone skill's exit handoff carries a one-line invocation of the Layer 0 protocol — the artifact-producing skill owns its invite.
+- **Milestones / stage tags:** `competitors-done` (first `competitive-landscape.md`), `first-interview-analyzed` (first `interviews/*.md`), `mvp-designed` (first `mvp-plan.md`), `market-brief-done` (first `market-brief.md`), `first-user-acquired` (`users_count` in `audience-map.md` first reaches 1 or more — arguably the highest-value feedback moment in the product). Each milestone skill's exit handoff carries a one-line invocation of the Layer 0 protocol — the artifact-producing skill owns its invite.
 - **Link:** `https://tally.so/r/{FORM_ID}?stage={stage-tag}` — the hidden `stage` param is the only thing that travels, and only if the founder submits. Until a real `FORM_ID` replaces the placeholder in the Layer 0 protocol, invites stay dormant.
 - **No hook:** consistent with the no-telemetry stance; the ledger is a plain text file the agent reads and appends to.
 
@@ -688,6 +783,7 @@ Hooks are registered in `hooks/hooks.json` (referenced from `.claude-plugin/plug
 | `validate-interview-md.mjs` | PostToolUse on Edit/Write | `startup/interviews/*.md` analysis files (excluding `transcripts/`) have frontmatter with `date`, `persona`, `transcript`, `source` (transcript/recollection/pasted); have an H1 heading; have `## Summary` and `## Statements` sections (`## Technique feedback` is optional) |
 | `validate-surveys-md.mjs` | PostToolUse on Edit/Write | `startup/surveys/*.md` files have frontmatter with `status` (draft/ready/active/closed/archived), `mode` (questions-only/tally), and `date_created`; have an H1 heading; have a `## Questions` section |
 | `validate-mvp-plan-md.mjs` | PostToolUse on Edit/Write | `startup/mvp-plan.md` has frontmatter with `status` (designing/ready/live/measuring/validated/archived) and `version`; has an H1 heading; has a `## Success Criteria` section |
+| `validate-audience-map-md.mjs` | PostToolUse on Edit/Write | `startup/audience-map.md` has frontmatter with `version`, `last_updated` (ISO `YYYY-MM-DD`), and numeric `users_count`; has an H1 heading; has `## Where They Spend Their Day`, `## Channels`, and `## Prospect List` sections (`## Log` optional). The `*(verified)*` marker and table column values are deliberately not validated |
 
 PostToolUse hook pattern: read from stdin as JSON, extract `tool_input.file_path`, ignore unrelated files (exit 0), check conventions, output nudge messages to stderr but **always exit 0** — never block writes. No external dependencies — plain Node ESM.
 
