@@ -14,7 +14,8 @@
       { "command": "node ./hooks/validate-interview-scripts-md.mjs", "matcher": "Write" },
       { "command": "node ./hooks/validate-interview-md.mjs", "matcher": "Write" },
       { "command": "node ./hooks/validate-surveys-md.mjs", "matcher": "Write" },
-      { "command": "node ./hooks/validate-mvp-plan-md.mjs", "matcher": "Write" }
+      { "command": "node ./hooks/validate-mvp-plan-md.mjs", "matcher": "Write" },
+      { "command": "node ./hooks/validate-audience-map-md.mjs", "matcher": "Write" }
     ]
   }
 }
