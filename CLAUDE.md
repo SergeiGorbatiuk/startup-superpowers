@@ -58,8 +58,6 @@ The repo root is the plugin. The target project — where a founder actually wor
     │   └── SKILL.md                      # Layer 0: always-on conventions (file formats, voice, subagent dispatch)
     ├── whats-next/
     │   ├── SKILL.md                      # Layer 1: project direction + plan management
-    │   ├── scripts/
-    │   │   └── init-project.ts          # Legacy scaffold script (no longer used — initialization.md writes files directly)
     │   └── references/
     │       ├── initialization.md         # Layer 2: first-time project setup (routes to with-progress.md for tiers 2/3)
     │       ├── with-progress.md         # Layer 2: materials-based onboarding for founders with existing progress
@@ -239,7 +237,7 @@ Owns the founder's journey from day zero onward. The skill (Layer 1) is a thin r
 - **Pivot detected** — when the advisor's assessment includes an Artifact Relevance section (foundational core.md fields changed), routes to the `pivot-impact` reference (Layer 2) for an artifact-by-artifact walk-through before updating the plan
 - **Plan missing** — creates a blank plan, then dispatches the subagent
 
-The initialization workflow, idea elaboration references (B2C/B2B), and pivot impact workflow all live under `skills/whats-next/`. The `scripts/init-project.ts` file remains but is no longer used — `initialization.md` writes the scaffold files directly.
+The initialization workflow, idea elaboration references (B2C/B2B), and pivot impact workflow all live under `skills/whats-next/`. There is no scaffold script — `initialization.md` writes the scaffold files directly.
 
 ---
 
@@ -654,7 +652,8 @@ Flew to Denver. 4 no-shows, 1 closed. Trade-show floor beat 3 weeks of email.
 
 **The consumer contract.** This is the artifact's reason for existing — three flows used to independently ask the founder "where can you reach people?" and write the answer into three different files (`finding-interviewees.md` Step 1, `initial-survey-questions.md` Step 3, `initial-mvp-design.md` Step 2), none reading the others.
 
-- `interviews`, `surveys`, and `mvp` **read** `## Where They Spend Their Day`, `## Channels`, and `## Prospect List`, and may update a status or add a row. They never read or write `## Log` or the frontmatter, and **must degrade gracefully** — behaving exactly as before when no map exists.
+- `interviews`, `surveys`, and `mvp` **read** `## Where They Spend Their Day`, `## Channels`, and `## Prospect List`, and may update a status or add a row. They never write `## Log` or the frontmatter, and **must degrade gracefully** — behaving exactly as before when no map exists.
+- `whats-next` **reads only** — `users_count` for stage orientation, and the whole file when it feeds project state to the `lean-startup-advisor`. It writes nothing here.
 - `first-users` owns `users_count` and `## Log`.
 - `first-users` does **not** write `plan.md`. Acquisition moves reach the plan through `whats-next`, preserving single ownership of the plan.
 
@@ -750,7 +749,7 @@ The plugin's only feedback mechanism. There is **no telemetry** — nothing is s
 - **Single source of truth:** the protocol lives in `skills/using-startup-superpowers/SKILL.md` (Layer 0, always in context) — ledger location/format, the read-before-invite rule, opt-out handling, the link template + `FORM_ID`, the stage-tag list, and the copy pattern.
 - **Ledger:** `startup/.superpowers/feedback.md` — frontmatter `opted_out` (boolean) plus an append-only list of `{stage-tag} — invited {date}` lines. Presence of a tag = already offered; the "first time only" behavior falls out of this with no counting. Created lazily on first invite. No hook validates it.
 - **Milestones / stage tags:** `competitors-done` (first `competitive-landscape.md`), `first-interview-analyzed` (first `interviews/*.md`), `mvp-designed` (first `mvp-plan.md`), `market-brief-done` (first `market-brief.md`), `first-user-acquired` (`users_count` in `audience-map.md` first reaches 1 or more — arguably the highest-value feedback moment in the product). Each milestone skill's exit handoff carries a one-line invocation of the Layer 0 protocol — the artifact-producing skill owns its invite.
-- **Link:** `https://tally.so/r/{FORM_ID}?stage={stage-tag}` — the hidden `stage` param is the only thing that travels, and only if the founder submits. Until a real `FORM_ID` replaces the placeholder in the Layer 0 protocol, invites stay dormant.
+- **Link:** `https://tally.so/r/{FORM_ID}?stage={stage-tag}` — the hidden `stage` param is the only thing that travels, and only if the founder submits. The form id is live in the Layer 0 protocol, so invites are active; resetting it to the literal `{FORM_ID}` placeholder makes them dormant again.
 - **No hook:** consistent with the no-telemetry stance; the ledger is a plain text file the agent reads and appends to.
 
 ---
@@ -763,7 +762,9 @@ Current structure: Get Started (`introduction`, `installation`, `quickstart`), C
 
 ## Hooks
 
-Hooks are registered in `hooks/hooks.json` (referenced from `.claude-plugin/plugin.json` via the `hooks` field). The Cursor variant lives at `hooks/hooks-cursor.json`.
+Hooks are registered in `hooks/hooks.json`, which Claude Code discovers by convention — the path is *not* declared in `.claude-plugin/plugin.json`, and adding a `hooks` field there is unnecessary. The Cursor variant lives at `hooks/hooks-cursor.json` and *is* declared explicitly, via the `hooks` field in `.cursor-plugin/plugin.json`.
+
+**Cursor's tool vocabulary differs from Claude Code's**, which matters when editing `hooks-cursor.json`. Cursor matchers are regexes tested against its own tool names, and it has no distinct `Edit` tool — file edits arrive as `Write`. So a Cursor matcher of `Write` already covers both writes and edits; adding `Edit` to it is a no-op. Cursor reads Claude-shaped hook responses through a compatibility shim, so the same `hookSpecificOutput.additionalContext` / `permissionDecision` output works on both harnesses.
 
 **PreToolUse:**
 
@@ -782,10 +783,10 @@ Hooks are registered in `hooks/hooks.json` (referenced from `.claude-plugin/plug
 | `validate-interview-scripts-md.mjs` | PostToolUse on Edit/Write | `startup/interview-scripts/*.md` files have frontmatter with `status` (draft/ready/retired), `length_minutes`, and `target_persona`; have an H1 heading; have Target Persona / Opening / Topics to Explore / Closing sections; legacy `## Core Questions` scripts get a non-blocking nudge toward the topic-based structure |
 | `validate-interview-md.mjs` | PostToolUse on Edit/Write | `startup/interviews/*.md` analysis files (excluding `transcripts/`) have frontmatter with `date`, `persona`, `transcript`, `source` (transcript/recollection/pasted); have an H1 heading; have `## Summary` and `## Statements` sections (`## Technique feedback` is optional) |
 | `validate-surveys-md.mjs` | PostToolUse on Edit/Write | `startup/surveys/*.md` files have frontmatter with `status` (draft/ready/active/closed/archived), `mode` (questions-only/tally), and `date_created`; have an H1 heading; have a `## Questions` section |
-| `validate-mvp-plan-md.mjs` | PostToolUse on Edit/Write | `startup/mvp-plan.md` has frontmatter with `status` (designing/ready/live/measuring/validated/archived) and `version`; has an H1 heading; has a `## Success Criteria` section |
+| `validate-mvp-plan-md.mjs` | PostToolUse on Edit/Write | `startup/mvp-plan.md` has frontmatter with `status` (designing/ready/live/measuring/validated/archived), `version`, and `last_updated`; has an H1 heading; has a `## Success Criteria` section |
 | `validate-audience-map-md.mjs` | PostToolUse on Edit/Write | `startup/audience-map.md` has frontmatter with `version`, `last_updated` (ISO `YYYY-MM-DD`), and numeric `users_count`; has an H1 heading; has `## Where They Spend Their Day`, `## Channels`, and `## Prospect List` sections (`## Log` optional). The `*(verified)*` marker and table column values are deliberately not validated |
 
-PostToolUse hook pattern: read from stdin as JSON, extract `tool_input.file_path`, ignore unrelated files (exit 0), check conventions, output nudge messages to stderr but **always exit 0** — never block writes. No external dependencies — plain Node ESM.
+PostToolUse hook pattern: read from stdin as JSON, extract `tool_input.file_path`, ignore unrelated files (exit 0), check conventions, then emit nudges on **stdout** as `{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"..."}}` and **always exit 0** — never block writes. No external dependencies — plain Node ESM.
 
 ---
 

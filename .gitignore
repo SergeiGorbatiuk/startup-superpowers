@@ -1,4 +1,18 @@
 # Superpowers working artifacts — kept local, never committed
-docs/superpowers/
-.superpowers/
 docs/
+.superpowers/
+
+# OS cruft
+.DS_Store
+
+# Local working files. This repo IS the distribution package, so anything that
+# isn't part of the shipped plugin is ignored explicitly rather than left
+# untracked — `git status` hides untracked files here (status.showUntrackedFiles
+# is off), so "untracked" is not a safe place for something to live.
+/landing/
+/BACKLOG.md
+/new.md
+/pr-description.md
+/copy-to-buildwithclaude.sh
+/mvp-tools-research.md
+/survey-tools-research.md
