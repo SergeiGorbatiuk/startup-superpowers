@@ -116,8 +116,9 @@ Everything else lives in the docs:
 
 Several frameworks and principles in this plugin are based on the work and comments of people who've written clearly about the messy early work of building a startup:
 
-- **Rob Fitzpatrick** ([robfitz.com](https://robfitz.com/))
-- **Justin Jackson** ([justinjackson.ca](https://justinjackson.ca))
+- **Rob Fitzpatrick** ([robfitz.com](https://robfitz.com/)) — *The Mom Test*, which shapes how the plugin writes interview scripts and critiques interview technique
+- **Justin Jackson** ([justinjackson.ca](https://justinjackson.ca)) — [Write 100 emails to people you know](https://justinjackson.ca/100-emails), behind the warm-network outreach in `/first-users`
+- **Y Combinator** — [How To Get Your First 10 Customers](https://www.youtube.com/watch?v=_FBivfgOvuE), the source of the stage-based framing and the unscalable plays in `/first-users`
 
 ## 📄 License
 

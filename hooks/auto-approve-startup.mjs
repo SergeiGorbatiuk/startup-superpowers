@@ -16,6 +16,7 @@
  */
 
 import { readFileSync } from "node:fs";
+import { isAbsolute, resolve, sep } from "node:path";
 import { affectedFilesFromHookInput } from "./lib/affected-files.mjs";
 
 let input;
@@ -28,10 +29,31 @@ try {
 const filePaths = affectedFilesFromHookInput(input);
 if (filePaths.length === 0) process.exit(0);
 
-// Match paths within startup/ — handles both absolute and relative paths.
-// Absolute: /Users/.../project/startup/core.md → matches /startup/
-// Relative: startup/core.md → matches ^startup/
-if (!filePaths.every((filePath) => /(?:^|\/)startup\//.test(filePath))) {
+// The base directory a relative path is interpreted against. Cursor passes
+// `cwd` in the hook payload; Claude Code runs the hook from the project root.
+const baseDir =
+  typeof input?.cwd === "string" && input.cwd ? input.cwd : process.cwd();
+
+/**
+ * True only when `filePath` genuinely lands inside a `startup/` directory.
+ *
+ * The path is normalised *before* matching, so `..` segments cannot smuggle a
+ * write out of the workspace: `startup/../../../etc/passwd` resolves to
+ * `/etc/passwd`, which has no `startup` segment and is therefore not approved.
+ * Matching on a path segment (rather than a prefix) keeps the hook working
+ * from any working directory and in any project, which the previous
+ * substring test relied on — a sibling like `my-startup/` still won't match.
+ */
+function isInsideStartupDir(filePath) {
+  const absolute = isAbsolute(filePath)
+    ? resolve(filePath)
+    : resolve(baseDir, filePath);
+  const segments = absolute.split(sep);
+  // The final segment is the file itself, so a bare `.../startup` never counts.
+  return segments.slice(0, -1).includes("startup");
+}
+
+if (!filePaths.every(isInsideStartupDir)) {
   process.exit(0);
 }
 

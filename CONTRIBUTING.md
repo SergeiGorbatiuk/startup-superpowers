@@ -8,7 +8,7 @@ The repo root is the plugin. The founder-facing runtime state (`startup/`) is cr
 ```
 ./
 ├── .claude-plugin/
-│   ├── plugin.json              # Manifest + hook registrations
+│   ├── plugin.json              # Plugin manifest (name, version, skills entrypoint)
 │   └── marketplace.json         # Single-plugin marketplace (source: ./)
 ├── agents/                      # Bias-isolated subagents (web-researcher, advisor, ...)
 ├── hooks/                       # PreToolUse / PostToolUse hooks
@@ -70,17 +70,18 @@ One `validate-*.mjs` hook per artifact type. Each one:
 1. Reads tool input from stdin as JSON.
 2. Ignores files outside its concern (exit 0).
 3. Checks frontmatter, headings, and required sections against the documented format.
-4. Writes advisory messages to stderr **but always exits 0** — hooks nudge, they never block writes.
+4. Emits advisory messages on stdout as `{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"..."}}` **but always exits 0** — hooks nudge, they never block writes. Cursor understands this same shape via its Claude-compatibility shim, so one output format serves both harnesses.
 
 This means new skills can rely on `startup/competitors/*.md`, `startup/hypotheses/*.md`, etc. having a known shape, and a contributor adding a new artifact type can immediately get convention enforcement by dropping in a new `validate-<thing>.mjs` and registering it in `hooks/hooks.json` (plus `hooks/hooks-cursor.json` for Cursor parity).
 
 ### Writing a new validation hook
 
 - Plain Node ESM, no external dependencies.
-- Read stdin → parse JSON → extract `tool_input.file_path`.
+- Read stdin → parse JSON → extract the affected path with `firstMatchingAffectedFile` from [hooks/lib/affected-files.mjs](hooks/lib/affected-files.mjs), which handles the payload differences across harnesses.
 - If the path isn't yours, exit 0 silently.
-- Check what you care about; write friendly nudges to stderr.
+- Check what you care about; emit friendly nudges as `additionalContext` JSON on stdout.
 - Always exit 0.
+- Paths arrive **absolute** in practice, so anchor patterns on a path segment (`/(?:^|\/)startup\/…/`) rather than a prefix. If a hook makes a *permission* decision, normalise the path with `path.resolve` before matching — otherwise `..` segments escape the directory you meant to scope it to.
 
 Pattern-match an existing hook like [validate-hypotheses-md.mjs](hooks/validate-hypotheses-md.mjs) and adapt.
 
