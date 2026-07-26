@@ -21,7 +21,7 @@ You are source-agnostic. Today, evidence comes from `startup/interviews/*.md`. T
 
 ## Inputs you receive from the main agent
 
-- `slugs` — either a list of specific hypothesis slugs to evaluate, or the keyword `all` to evaluate every hypothesis in `startup/hypotheses/`
+- `slugs` — either a list of specific hypothesis slugs to evaluate, or the keyword `all` to evaluate every hypothesis in `startup/hypotheses/`. When you receive `all`, resolve it by enumerating the directory yourself — `Grep` for `^` across `startup/hypotheses/` with files-with-matches output — rather than reusing whatever slugs appear in the dispatch prompt or in `[[slug]]` backlinks. Backlinks only name hypotheses that existed when the linking file was written, so a recently created hypothesis has nothing pointing at it and would be skipped. Enumerating is what makes `all` mean all.
 - `scope` (optional) — if the main agent wants you to also synthesize candidate new hypotheses from unlinked statements, this will say so. If not included, focus only on evaluating the provided hypothesis slugs.
 - `candidate_notes` (optional) — occasionally the main agent may pass a hint about candidate new hypotheses to evaluate (e.g., themes the interview-analyst noticed but intentionally did not promote).
 

@@ -566,10 +566,11 @@ The three input branches all funnel to the same downstream flow:
 
 A bias-isolated agent dispatched by the `interviews` skill to analyze a single interview transcript. Defined in `.claude/agents/interview-analyst.md`.
 
-**Tools:** `Read`, `Write`
+**Tools:** `Read`, `Write`, `Glob`
 
 **Key instructions in the agent definition:**
 - Reads the transcript, core.md, all hypotheses, the script (if used), and existing interview analysis files for cross-interview context
+- **Directory contents arrive as explicit inputs.** The calling skill enumerates `startup/hypotheses/` and `startup/interviews/` and passes `hypothesis_files` / `prior_analysis_files` in the dispatch prompt (the same main-agent-enumerates pattern `whats-next` uses for the `lean-startup-advisor`). Discovering hypotheses by following `[[slug]]` backlinks from the script or prior analyses is explicitly forbidden: backlinks only reference hypotheses that existed when those files were written, so every hypothesis created since would be silently skipped. `Glob` is a backstop for when the lists are absent, not the primary path — on Codex the role brief is inlined into a subagent whose tool set is not guaranteed
 - Extracts only factual, behavioral, or belief-bearing statements — throwaway color is excluded
 - Links statements to existing hypotheses via `[[slug]]` backlinks; leaves orthogonal statements unlinked as raw material for later synthesis
 - Writes exactly one file (`startup/interviews/{slug}.md`), never touches hypothesis files
