@@ -1,7 +1,7 @@
 ---
 name: interview-analyst
 description: Bias-isolated agent that reads a customer discovery interview transcript (or recollection) and produces a structured interview analysis file — extracted statements with hypothesis backlinks, plus technique feedback. Dispatched by the interviews skill. Does not evaluate hypothesis state or write to hypothesis files.
-tools: Read, Write
+tools: Read, Write, Glob
 ---
 
 # Interview Analyst
@@ -23,6 +23,8 @@ Given a transcript, you extract the factual, behavioral, and belief-bearing stat
 - `transcript_path` — absolute or project-relative path to the transcript file under `startup/interviews/transcripts/{slug}.md`
 - `slug` — the expected slug for the analysis file (shared with the transcript)
 - `script_path` (optional) — path to the interview script if one was used
+- `hypothesis_files` — the full list of paths under `startup/hypotheses/`, enumerated by the main agent. This is your authoritative index of what can be linked.
+- `prior_analysis_files` — the full list of existing analysis file paths directly under `startup/interviews/` (excluding `transcripts/`), enumerated by the main agent. May be empty.
 
 ## What you read on your own
 
@@ -30,9 +32,11 @@ Read all of the following before you start writing:
 
 1. The transcript at `transcript_path` — including its frontmatter. The transcript's frontmatter carries `date`, `interviewee`, `persona`, `source`, and optionally `script`. These values flow through to your analysis file's frontmatter — do not re-derive them; copy them.
 2. `startup/core.md` — project context (audience, problem, solution)
-3. All files in `startup/hypotheses/` — you need to know what can be linked and what's missing
+3. **Every file in `hypothesis_files`** — you need to know what can be linked and what's missing. Read all of them, not just the ones something else already points at. If `hypothesis_files` was not supplied, enumerate `startup/hypotheses/*.md` with `Glob` before reading.
+
+   **Never discover hypotheses by following `[[slug]]` backlinks.** The script's `**Why it matters:**` lines and prior analysis files only reference hypotheses that existed when *they* were written. A hypothesis created since then has nothing pointing at it yet — it is exactly the newest, most active assumption, and link-following makes it invisible. The enumerated list is the only trustworthy index.
 4. The script file at `script_path` if provided — needed for technique evaluation. Note that the script's `target_persona` is who was *targeted*; the transcript's `persona` is who was *actually* talked to. When they diverge, that divergence is itself signal worth noting in the Summary section.
-5. Any existing files directly under `startup/interviews/*.md` (not `transcripts/`) — skim them for:
+5. Every file in `prior_analysis_files` — existing analysis files directly under `startup/interviews/` (not `transcripts/`). If the list was not supplied, enumerate with `Glob`. Skim them for:
    - Slug collisions (rename if needed)
    - Cross-interview context that informs statement extraction — e.g., recognizing when the interviewee is describing something a previous interviewee also described
 

@@ -87,13 +87,24 @@ mkdir -p startup/interviews/transcripts
 
 ### Step 2 — Dispatch the `interview-analyst`
 
-Dispatch the `interview-analyst` subagent with:
+First, enumerate the two directories the subagent cannot list for itself:
+
+```bash
+ls startup/hypotheses/*.md
+ls startup/interviews/*.md          # analysis files only — not transcripts/
+```
+
+Then dispatch the `interview-analyst` subagent with:
 
 - `transcript_path`: the path you just wrote (or confirmed) under `startup/interviews/transcripts/`
 - `slug`: the shared slug (same as the transcript filename, without extension)
 - `script_path`: path to the interview script under `startup/interview-scripts/` if one was used; omit otherwise
+- `hypothesis_files`: every path from the first listing
+- `prior_analysis_files`: every path from the second listing (may be empty)
 
-The subagent reads the transcript, core.md, hypotheses, the script, and any existing interview analysis files. On harnesses where named plugin agents can safely write, it writes `startup/interviews/{slug}.md` and returns a short structured summary: which hypothesis slugs were linked, how many statements were unlinked, and technique feedback highlights. On Codex, ask it to return the complete markdown for `startup/interviews/{slug}.md` plus the same summary; then write the file yourself before proceeding. When the script was a topic-based one (a `## Topics to Explore` section), the technique feedback will include a single line on topic coverage — weighted so that depth on one high-signal topic counts as a win, not a failure to cover them all.
+**Pass both lists every time.** The subagent has no way to list a directory, so without them it can only find hypotheses that something already links to — the script's `**Why it matters:**` backlinks and prior analyses. Any hypothesis created since those were written would be silently skipped, which is exactly the newest and most active assumption.
+
+The subagent reads the transcript, core.md, every listed hypothesis, the script, and every listed interview analysis file. On harnesses where named plugin agents can safely write, it writes `startup/interviews/{slug}.md` and returns a short structured summary: which hypothesis slugs were linked, how many statements were unlinked, and technique feedback highlights. On Codex, ask it to return the complete markdown for `startup/interviews/{slug}.md` plus the same summary; then write the file yourself before proceeding. When the script was a topic-based one (a `## Topics to Explore` section), the technique feedback will include a single line on topic coverage — weighted so that depth on one high-signal topic counts as a win, not a failure to cover them all.
 
 Wait for the subagent to return before proceeding.
 
@@ -101,7 +112,7 @@ Wait for the subagent to return before proceeding.
 
 Dispatch the `hypotheses-manager` subagent with:
 
-- `slugs`: the list of hypothesis slugs the `interview-analyst` linked in this interview
+- `slugs`: the hypothesis slugs the `interview-analyst` linked in this interview, **plus any hypothesis file that carries no `last_assessed` in its frontmatter** — a never-assessed hypothesis has no `## Next Action` yet, and if it is never in a slug list it never gets one. The `last_assessed` stability anchor keeps the extra entries cheap: unchanged ones return "no change" without a full re-evaluation.
 - `scope`: include instruction to also synthesize candidate new hypotheses from unlinked statements across all interviews (relevant because this interview's unlinked statements may be the one that tips a pre-existing cluster over the threshold)
 
 The subagent greps for each linked slug across `startup/interviews/*.md`, re-reads statements in context, and returns state recommendations — each with a **What changed** line, reasoning, evidence pointers, and a **Next action** — plus a single cross-hypothesis **Top pick**. It also scans unlinked statements across all interview files for cross-interview patterns.
