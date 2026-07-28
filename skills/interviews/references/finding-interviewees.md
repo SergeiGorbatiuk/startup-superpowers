@@ -44,28 +44,9 @@ If the founder would rather just name two or three people right now and get movi
 
 ### Step 2 — Write a short, personal email
 
-For each person on the list, the outreach should be:
-
-- **Short** — 3–5 sentences max
-- **Specific** — reference something real about them ("I've followed your work on X", "we worked together at Y")
-- **Honest** — "I'm working on an idea and want to understand the problem before I build anything" is more compelling than a pitch
-- **Low ask** — a 20-minute call, not a demo or a signup
-
-A simple template:
-
-> Hi [name],
->
-> I've been [following your work on X / thinking about the problem of Y] and wanted to reach out. I'm exploring an idea in [space] and trying to understand how people actually deal with [problem] today — before I build anything.
->
-> Would you be up for a 20-minute call sometime this week or next? I'm mostly looking to listen.
->
-> [Name]
-
-The founder should personalize every email. Mass outreach defeats the purpose.
+Outreach copy rules live in the `first-users` skill — the same rules whether the ask is an interview, a survey, or a trial. The only thing specific to this ask: it's twenty minutes of listening, not a demo or a signup, and saying that plainly is what makes it easy to say yes to.
 
 ### Step 3 — Send and note responses
-
-A non-response after one follow-up is information: this person either doesn't have the problem acutely enough to spend 20 minutes on it, or the framing didn't land. Both are useful signal. Don't chase.
 
 A "yes" from someone who wasn't already in the founder's network is a stronger signal than a "yes" from a close friend — flag that distinction when it comes up.
 

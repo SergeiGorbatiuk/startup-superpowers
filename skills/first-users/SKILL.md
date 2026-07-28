@@ -120,7 +120,7 @@ These rules apply to everything — a warm intro request, a community message, a
 - **Short.** A few sentences. Long messages get skipped, and they read as machine-written.
 - **One unmistakable ask.** The single most important line is what you actually want: a reply, a 20-minute call, a look at something. If it's ambiguous, the reader assumes the worst — that this will cost them a lot of time — and doesn't answer.
 - **Read it aloud to another person before sending.** If any line isn't something you'd actually say out loud, rewrite it. This one-minute check removes almost everything that makes outreach sound generated.
-- **Follow up a few times over a couple of weeks.** Most founders send once and conclude the channel doesn't work.
+- **Follow up once, about a week later, then stop.** Most founders send a single message and conclude the channel is dead; one follow-up is where a lot of the replies actually come from. But a non-response after that is itself information — either the problem isn't acute enough to spend twenty minutes on, or the framing didn't land. Both are worth knowing. Don't chase.
 
 ---
 
@@ -174,4 +174,4 @@ Then hand off:
 - To fold the move into the project plan, run `/whats-next` — this skill doesn't write `plan.md`.
 - When the results come in, come back and say what happened. We'll log it, update the channels, and pick the next play.
 
-If `users_count` just reached 1 or more for the first time, follow the feedback-invite protocol in the `using-startup-superpowers` skill for the `first-user-acquired` milestone.
+If `users_count` just reached 1 or more for the first time, load `using-startup-superpowers/references/feedback-invites.md` and follow it for the `first-user-acquired` milestone.

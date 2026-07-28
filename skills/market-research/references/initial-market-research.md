@@ -17,14 +17,6 @@ Dispatch structured web research, synthesize the findings into a clear picture o
 
 ---
 
-## The single most important rule
-
-**Ask exactly one question at a time. Always.**
-
-Do not stack questions. Do not ask a question and then add a follow-up in the same message. One question. Wait. Then respond.
-
----
-
 ## How to run the conversation
 
 ### Step 1 — Frame it
@@ -49,7 +41,7 @@ If they say "just go broad," that's fine — proceed with a general research pas
 
 ### Step 3 — Dispatch web research
 
-Dispatch **one** Task call to the `web-researcher` agent (fast model).
+Dispatch **one** Task call to the `web-researcher` agent.
 
 Determine whether the project is **B2B or B2C** from `core.md`:
 - B2B signals: the Audience is a role or company type; ICP mentions company size, industry, or job title
@@ -241,7 +233,7 @@ source_skill: market-research
 
    > "You now have a market brief — [specific observation drawn from the research, e.g., 'the market is real and growing, but pricing is all over the place, which is actually an opportunity to stand out']. [One forward sentence: e.g., 'This gives you a grounded answer to the market size question, and the buying behavior findings go straight into your interview script.']"
 
-5. **Invite feedback (first time only).** With `startup/market-brief.md` written, follow the Layer 0 *Feedback invites* protocol for stage `market-brief-done`: read `startup/.superpowers/feedback.md`, and unless the founder opted out, the tag is already recorded, or `FORM_ID` is still the placeholder, emit the invite tying it to the brief they just got, then append the ledger line. Deliver it as the final beat, after the exit handoff above.
+5. **Invite feedback.** With `startup/market-brief.md` written, load `using-startup-superpowers/references/feedback-invites.md` and follow it for stage `market-brief-done`. Deliver it as the final beat, after the exit handoff above.
 
 ---
 

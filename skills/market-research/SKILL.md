@@ -22,7 +22,7 @@ Load it for context. Infer intent from the conversation — don't ask "what do y
 - **Asking about a specific dimension** (size, segments, pricing, trends) — answer from the existing file; if the file is thin on that dimension, offer to run targeted research to fill it in
 - **Wanting to update a section** — read the file, discuss the new information, propose the change, get confirmation, write it back. Update `last_updated` in frontmatter
 - **Flagging the research as stale** — set `status: needs-refresh` in frontmatter and offer to re-run the full research or a targeted pass on specific sections
-- **Wanting web research on a specific topic** — dispatch the `web-researcher` agent (fast model) with a focused prompt about that market dimension; incorporate findings into the relevant section; save the full output to `startup/research/{YYYY-MM-DD}-{topic-slug}-research.md` with frontmatter `date`, `topic`, and `source_skill: market-research`
+- **Wanting web research on a specific topic** — dispatch the `web-researcher` agent with a focused prompt about that market dimension; incorporate findings into the relevant section; save the full output to the research archive with `source_skill: market-research`
 - **Asking how market research connects to hypotheses** — surface which findings in the file could confirm or challenge existing hypotheses, and suggest updating hypothesis status or Notes accordingly
 
 When updating the file, follow the format conventions:
@@ -44,13 +44,3 @@ references/initial-market-research.md
 
 The reference file's instructions take over from this point.
 
----
-
-## Ad-hoc web search vs. dispatching web-researcher
-
-Not every web question needs a subagent:
-
-- **Inline `WebSearch` / `WebFetch` (you, the main agent):** single-fact lookups ("what does Pendo charge?", "is ACME still active?"), quick verification of a claim the founder made, one data point asked about in flow. Stays in conversation, no persistence needed.
-- **Dispatch `web-researcher`:** multi-source passes that benefit from an isolated context (scanning pricing across a whole category, surveying buyer-behavior signals across communities, structured landscape passes). Output is structured and gets saved to `startup/research/{YYYY-MM-DD}-{topic-slug}-research.md` for later reference.
-
-Rough rule: one fact in flow → inline. Multi-source or results-should-persist → dispatch.

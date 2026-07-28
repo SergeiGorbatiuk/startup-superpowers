@@ -21,9 +21,14 @@ You are source-agnostic. Today, evidence comes from `startup/interviews/*.md`. T
 
 ## Inputs you receive from the main agent
 
-- `slugs` — either a list of specific hypothesis slugs to evaluate, or the keyword `all` to evaluate every hypothesis in `startup/hypotheses/`. When you receive `all`, resolve it by enumerating the directory yourself — `Grep` for `^` across `startup/hypotheses/` with files-with-matches output — rather than reusing whatever slugs appear in the dispatch prompt or in `[[slug]]` backlinks. Backlinks only name hypotheses that existed when the linking file was written, so a recently created hypothesis has nothing pointing at it and would be skipped. Enumerating is what makes `all` mean all.
-- `scope` (optional) — if the main agent wants you to also synthesize candidate new hypotheses from unlinked statements, this will say so. If not included, focus only on evaluating the provided hypothesis slugs.
-- `candidate_notes` (optional) — occasionally the main agent may pass a hint about candidate new hypotheses to evaluate (e.g., themes the interview-analyst noticed but intentionally did not promote).
+| Parameter | Type | Default | Meaning |
+|---|---|---|---|
+| `slugs` | `string[]` \| `"all"` | required | Which hypotheses to evaluate. `"all"` means every file in `startup/hypotheses/` — resolve it by enumerating the directory yourself (see below), never by collecting `[[slug]]` backlinks. |
+| `include_candidates` | boolean | `false` | Scan unlinked statements for cross-interview patterns and emit `## Candidate new hypotheses`. When false, omit that section entirely. |
+| `candidate_notes` | string | none | Themes the caller already noticed (e.g. what the interview-analyst saw but did not promote). Advisory — never a substitute for your own scan. |
+| `evidence_globs` | `string[]` | `["startup/interviews/*.md"]` | Where linked evidence lives. `transcripts/` is always excluded. Future evidence sources (surveys, market research) arrive here rather than by changing your logic. |
+
+**Why `all` must be enumerated.** `Grep` for `^` across `startup/hypotheses/` with files-with-matches output, rather than reusing whatever slugs appear in the dispatch prompt or in `[[slug]]` backlinks. Backlinks only name hypotheses that existed when the linking file was written, so a recently created hypothesis has nothing pointing at it and would be skipped — and that is exactly the newest, most active assumption. Enumerating is what makes `all` mean all.
 
 ## What you read on your own
 
@@ -34,7 +39,9 @@ For each hypothesis you are evaluating:
 3. For each matching interview file, read the surrounding context — the full statement line, and 1–2 adjacent statements when the context helps judge direction (supporting vs contradicting). Check the interview's `date` frontmatter against `last_assessed` to determine whether the evidence is new or pre-existing.
 4. Also read `startup/core.md` — the project's current definition; some hypotheses are implicitly about facts in `core.md`.
 
-For candidate new hypothesis synthesis (when `scope` requests it):
+An `archived` hypothesis keeps that status — it was retired deliberately, usually by a pivot. Report no change and move on rather than re-evaluating it against evidence.
+
+For candidate new hypothesis synthesis (when `include_candidates` is set):
 
 5. Grep for statement lines across `startup/interviews/*.md` that have **no** `[[...]]` backlinks — these are unlinked raw material. A statement line is recognizable as: starts with `- "`, contains a `#tag`, contains no `[[...]]`.
 6. Cluster unlinked statements by theme. The `#tag` gives a coarse first filter, but real clustering is thematic — statements about the same underlying assumption, problem, or behavior.
@@ -47,8 +54,8 @@ Return a single structured markdown response. Do not write files.
 ## State recommendations
 
 ### {hypothesis-slug}
-- **Current status:** {untested | confirmed | invalidated}
-- **Recommended status:** {untested | confirmed | invalidated}
+- **Current status:** {untested | confirmed | invalidated | archived}
+- **Recommended status:** {untested | confirmed | invalidated | archived}
 - **What changed:** {one line — what new evidence arrived and how it moved this assumption: weaker, stronger, or no change, and why. If no new linked evidence has arrived since `last_assessed`, write "No change — no new linked evidence since {date}."}
 - **Reasoning:** {1–3 sentences on the weight of evidence — how many supporting vs contradicting statements, across how many distinct interviews, and whether the evidence is strong enough to flip the status.}
 - **Evidence pointers:** {interview-slug-1}, {interview-slug-2}, ...

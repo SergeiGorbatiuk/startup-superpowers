@@ -101,10 +101,11 @@ Then dispatch the `interview-analyst` subagent with:
 - `script_path`: path to the interview script under `startup/interview-scripts/` if one was used; omit otherwise
 - `hypothesis_files`: every path from the first listing
 - `prior_analysis_files`: every path from the second listing (may be empty)
+- `output_mode`: `return_markdown` on harnesses that don't register plugin agents by name — then write the file yourself. Omit otherwise.
 
-**Pass both lists every time.** The subagent has no way to list a directory, so without them it can only find hypotheses that something already links to — the script's `**Why it matters:**` backlinks and prior analyses. Any hypothesis created since those were written would be silently skipped, which is exactly the newest and most active assumption.
+**Enumerate and pass both lists every time** — the subagent cannot list a directory, and the agent brief explains what breaks without them.
 
-The subagent reads the transcript, core.md, every listed hypothesis, the script, and every listed interview analysis file. On harnesses where named plugin agents can safely write, it writes `startup/interviews/{slug}.md` and returns a short structured summary: which hypothesis slugs were linked, how many statements were unlinked, and technique feedback highlights. On Codex, ask it to return the complete markdown for `startup/interviews/{slug}.md` plus the same summary; then write the file yourself before proceeding. When the script was a topic-based one (a `## Topics to Explore` section), the technique feedback will include a single line on topic coverage — weighted so that depth on one high-signal topic counts as a win, not a failure to cover them all.
+When the script was a topic-based one (a `## Topics to Explore` section), the technique feedback will include a single line on topic coverage — weighted so that depth on one high-signal topic counts as a win, not a failure to cover them all.
 
 Wait for the subagent to return before proceeding.
 
@@ -113,7 +114,7 @@ Wait for the subagent to return before proceeding.
 Dispatch the `hypotheses-manager` subagent with:
 
 - `slugs`: the hypothesis slugs the `interview-analyst` linked in this interview, **plus any hypothesis file that carries no `last_assessed` in its frontmatter** — a never-assessed hypothesis has no `## Next Action` yet, and if it is never in a slug list it never gets one. The `last_assessed` stability anchor keeps the extra entries cheap: unchanged ones return "no change" without a full re-evaluation.
-- `scope`: include instruction to also synthesize candidate new hypotheses from unlinked statements across all interviews (relevant because this interview's unlinked statements may be the one that tips a pre-existing cluster over the threshold)
+- `include_candidates: true` — this interview's unlinked statements may be the ones that tip a pre-existing cluster over the threshold
 
 The subagent greps for each linked slug across `startup/interviews/*.md`, re-reads statements in context, and returns state recommendations — each with a **What changed** line, reasoning, evidence pointers, and a **Next action** — plus a single cross-hypothesis **Top pick**. It also scans unlinked statements across all interview files for cross-interview patterns.
 
@@ -165,7 +166,7 @@ Mention natural next steps without pushing:
 
 Let the founder decide.
 
-**Invite feedback (first time only).** Turning a raw transcript into linked, analyzed evidence is one of the tool's strongest moments. As the final beat of the close, follow the Layer 0 *Feedback invites* protocol for stage `first-interview-analyzed`: read `startup/.superpowers/feedback.md`, and unless the founder opted out, the tag is already recorded, or `FORM_ID` is still the placeholder, emit the invite tying it to the analysis they just got, then append the ledger line.
+**Invite feedback.** Turning a raw transcript into linked, analyzed evidence is one of the tool's strongest moments. As the final beat of the close, load `using-startup-superpowers/references/feedback-invites.md` and follow it for stage `first-interview-analyzed`.
 
 ---
 

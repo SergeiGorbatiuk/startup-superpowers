@@ -58,12 +58,6 @@ Keep the `claude mcp add …` commands verbatim when instructing the founder —
 
 ---
 
-## The single most important rule
-
-**Ask exactly one question at a time. Always.**
-
----
-
 ## Steps
 
 ### Step 1 — Check prerequisites

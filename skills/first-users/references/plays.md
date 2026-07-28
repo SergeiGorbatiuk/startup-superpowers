@@ -49,28 +49,15 @@ The easier the ask, the more introductions actually happen. This is most of the 
 
 ## The personal email
 
-For direct outreach to someone the founder knows or follows:
+The general outreach rules live in the skill's "Writing outreach that gets replies" — they apply here unchanged. What's specific to this stage:
 
-- **Short** — three to five sentences
-- **Specific** — reference something real: "I've followed your work on X", "we worked together at Y"
-- **Honest** — "I'm working on an idea and want to understand the problem before I build anything" beats a pitch
-- **Low ask** — twenty minutes, not a demo or a signup
+- **A real connection point in the first line.** "I've followed your work on X" only works if they actually have. This is the whole reason a personal email outperforms anything scalable, and it's the first thing lost when a founder starts sending in bulk.
+- **Honest framing beats a pitch** — "I'm working on an idea and want to understand the problem before I build anything." At this stage the founder genuinely is trying to learn, so saying so costs nothing and disarms the reader.
+- **The ask is twenty minutes and listening** — not a demo, not a signup.
 
-A starting template:
-
-> Hi [name],
->
-> I've been [following your work on X / thinking about the problem of Y] and wanted to reach out. I'm exploring an idea in [space] and trying to understand how people actually deal with [problem] today — before I build anything.
->
-> Would you be up for a 20-minute call sometime this week or next? I'm mostly looking to listen.
->
-> [Name]
-
-Every email gets personalized. Mass-sending this defeats its only advantage.
+Every email gets personalized. Mass-sending defeats the only advantage this play has.
 
 ## Reading the responses
-
-A non-response after one follow-up is information: either the problem isn't acute enough to spend twenty minutes on, or the framing didn't land. Both are useful. Don't chase.
 
 A yes from someone who wasn't already a close contact is a stronger signal than a yes from a good friend. Flag that distinction when it comes up — friends say yes to the person, strangers say yes to the problem.
 

@@ -18,11 +18,7 @@ Set up the `startup/` workspace, capture the founder's idea, and guide them thro
 
 ## Conversational discipline
 
-These rules apply throughout the tier 1 elaboration conversation.
-
-**Ask exactly one question at a time. Always.**
-
-Do not stack questions. Do not ask a question and then add a follow-up in the same message. Do not list "a few things to think about." One question. Wait. Then respond. This is not a stylistic preference — it's how the conversation stays focused and how the founder actually thinks, rather than pattern-matches to what they think you want to hear.
+The one-question-at-a-time rule matters more here than anywhere else in the plugin — this is the founder's first real conversation with the tool, and stacking questions is how it goes wrong.
 
 **Tone — channel excitement into precision, not away from it.**
 

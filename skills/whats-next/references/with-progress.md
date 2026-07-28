@@ -181,7 +181,7 @@ Then ask (one question):
 
 > "Want me to run a search to fill these out and potentially find more competitors you might not know about yet?"
 
-- **If yes:** dispatch the `web-researcher` agent using the same approach as the competitors/discovery workflow. The agent is generic, so include the **Competitor output format** spec from `competitors/references/discovery.md` in the dispatch prompt (per-competitor fields + direct/indirect + maturity) — don't assume the agent supplies a competitor shape. Save research output to `startup/research/`. Save filled competitor files to `startup/competitors/`.
+- **If yes:** dispatch the `web-researcher` agent using the same approach as the competitors/discovery workflow, passing `competitors/references/competitor-output-format.md` as `output_shape`. Save research output to `startup/research/`, and filled competitor files to `startup/competitors/`.
 - **If no:** leave the stubs for the founder to fill in later.
 
 ---
@@ -198,7 +198,7 @@ Ask the founder (one question, wait for response):
 
 > "Do you want to process transcripts or notes now, or add it as a next step in your plan?"
 
-- **Now:** hand off to the interviews skill. Read `skills/interviews/SKILL.md` and follow it.
+- **Now:** hand off to the `interviews` skill.
 - **Later:** note this — you'll include "Process existing interview transcripts" as a step in the plan.
 
 ---

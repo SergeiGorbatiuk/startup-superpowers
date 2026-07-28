@@ -24,7 +24,7 @@ Load and understand them for context. Infer intent from the conversation — don
 - **Reviewing the full set** — summarize what exists, grouped by tag type, with status
 - **Updating status** — read the file, propose the status change, get confirmation, write it back
 - **Archiving** — when a hypothesis is no longer relevant (e.g., after a pivot), set `status: archived` and add `archived_reason` to frontmatter with a one-line explanation. Archived hypotheses stay in place — they can be restored by flipping the status back
-- **Wanting web research on a hypothesis** — dispatch the `web-researcher` agent (fast model) with a focused prompt: include the hypothesis statement, the problem space from `core.md`, and ask for community signals (Reddit, forums), existing workarounds, and willingness-to-pay evidence. Incorporate key findings into the hypothesis `## Notes` section. Save the full web-researcher output to `startup/research/{YYYY-MM-DD}-{hypothesis-slug}-research.md` with frontmatter `date`, `topic`, and `source_skill: hypotheses`
+- **Wanting web research on a hypothesis** — dispatch the `web-researcher` agent with a focused prompt: include the hypothesis statement, the problem space from `core.md`, and ask for community signals (Reddit, forums), existing workarounds, and willingness-to-pay evidence. Incorporate key findings into the hypothesis `## Notes` section. Save the full output to the research archive with `source_skill: hypotheses`
 
 When adding or updating hypotheses, follow the file conventions:
 - YAML frontmatter with `status` (`untested`, `confirmed`, `invalidated`, or `archived`)
@@ -68,7 +68,7 @@ State assessment is one of this skill's core capabilities. When hypothesis state
 
 **What to pass:**
 - `slugs`: the keyword `all` (or a specific list if the conversation is about particular hypotheses)
-- `scope`: include instruction to also synthesize candidate new hypotheses from unlinked statements across interview files
+- `include_candidates: true` — also synthesize candidate new hypotheses from unlinked statements across interview files
 
 **What comes back:** a structured block of state recommendations — each with a `What changed` line, reasoning, evidence pointers, and a `Next action` — plus a single cross-hypothesis `Top pick` and any candidate new hypotheses. The subagent never edits files.
 
@@ -86,11 +86,6 @@ This is the same subagent dispatched by the `interviews` skill after a transcrip
 
 ---
 
-## Ad-hoc web search vs. dispatching web-researcher
+## Web research
 
-Not every web question needs a subagent:
-
-- **Inline `WebSearch` / `WebFetch` (you, the main agent):** single-fact lookups ("is this Reddit thread still active?", "what's the latest on X pricing model?"), quick verification of a claim, one data point asked about in flow. Stays in conversation, no persistence needed.
-- **Dispatch `web-researcher`:** multi-source validation passes for a specific hypothesis (scanning community signals across Reddit/HN/forums, surveying workarounds, gathering willingness-to-pay evidence). Output is structured and gets saved to `startup/research/{YYYY-MM-DD}-{hypothesis-slug}-research.md` for later reference — and the findings feed into the hypothesis's `## Notes` section.
-
-Rough rule: one fact in flow → inline. Multi-source or results-should-persist → dispatch.
+For a specific hypothesis, a dispatched pass scans community signals, existing workarounds, and willingness-to-pay evidence. Findings feed into the hypothesis's `## Notes` section, and the full output goes to the research archive with `source_skill: hypotheses`.

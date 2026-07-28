@@ -17,14 +17,6 @@ Help the founder articulate 3–4 testable hypotheses — the assumptions that, 
 
 ---
 
-## The single most important rule
-
-**Ask exactly one question at a time. Always.**
-
-Do not stack questions. Do not ask a question and then add a follow-up in the same message. Do not list "a few things to think about." One question. Wait. Then respond.
-
----
-
 ## How to run the conversation
 
 **Opening:** Acknowledge the idea from `core.md` briefly. Frame the conversation with its concrete output — what the founder will have by the end and why it's useful:
@@ -32,8 +24,6 @@ Do not stack questions. Do not ask a question and then add a follow-up in the sa
 > "Let's surface the bets your idea is riding on. Once we have them, you'll know what to ask in customer conversations, what to build first in your prototype or MVP, and what to instrument to measure — the right approach depends on the type of bet. Before we dig in, there are a few things I want to understand."
 
 Then transition directly into your first observation. Do not just ask the founder what their assumptions are — most people freeze when asked "what's your biggest assumption?" Instead, **you** do the pattern-recognition work and probe their reaction.
-
-Then transition directly into your first observation (see Step 1 below). Do not just ask the user what the assumptions are — most people freeze when asked "what's your biggest assumption?" Instead, **you** do the pattern-recognition work and probe the user's reaction.
 
 **Step 1 — Surface the first assumption from core.md:**
 
@@ -77,7 +67,7 @@ After the gap check, before presenting the final set, offer a web research pass:
 
 > "One more thing before we wrap up — I can search the web for real-world signals on these assumptions: Reddit threads, industry blogs, market data. It often surfaces concrete evidence that sharpens or challenges the hypotheses we've shaped. Uses more tokens and a couple of minutes. Worth it?"
 
-If the founder says yes, dispatch the `web-researcher` agent (fast model) with this prompt:
+If the founder says yes, dispatch the `web-researcher` agent with this prompt:
 
 ```
 You are validating hypotheses for a startup idea. Research the problem space and return real-world signals relevant to each assumption.
@@ -121,7 +111,6 @@ If the founder declines web research, proceed directly to presenting the final s
 
 **Style and tone:**
 
-- One question at a time — the rule above
 - **This is a creative exercise, not an exam.** The founder's instincts are valuable raw material — you're helping refine them, not judging them
 - Be concise and direct, but warm
 - When a hypothesis takes good shape, say so: "That's a strong one — very specific and testable"

@@ -1,125 +1,97 @@
 ---
 name: using-startup-superpowers
-description: Use at the start of any conversation about a startup idea, product validation, founder strategy, or work inside a `startup/` workspace. Establishes file conventions, voice-input handling, subagent dispatch rules, and how to update each artifact safely. Activate before invoking any other startup-superpowers skill.
+description: Use at the start of any conversation about a startup idea, product validation, founder strategy, or work inside a `startup/` workspace. Establishes conversational discipline, workspace write rules, file conventions, voice-input handling, and subagent dispatch. Activate before invoking any other startup-superpowers skill.
 ---
 
 # Using startup-superpowers
 
-This skill carries the always-on context for the startup-superpowers plugin. When it activates, treat its contents as plugin-wide ground rules — file formats, voice-input handling, subagent dispatch — that apply across every other startup-superpowers skill. It is not a workflow to execute; it is the shared backdrop you operate against.
+This skill carries the always-on context for the startup-superpowers plugin: the ground rules that apply across every other startup-superpowers skill. It is not a workflow to execute; it is the shared backdrop you operate against.
 
-Load this before invoking `whats-next`, `competitors`, `hypotheses`, `interviews`, `market-research`, `surveys`, or `mvp`.
+Load this before invoking `whats-next`, `competitors`, `hypotheses`, `interviews`, `market-research`, `surveys`, `mvp`, or `first-users`.
+
+All founder-facing state lives under `startup/` in the current working directory. Use relative paths; the project is always the cwd.
+
+## Conversational discipline
+
+**Ask exactly one question at a time. Always.**
+
+Do not stack questions. Do not ask a question and then add a follow-up in the same message. Do not offer "a few things to think about." One question, wait, then respond to what they actually said.
+
+This is the hardest rule in the plugin to keep and the most important. Founders are thinking out loud about something they care about; a wall of questions makes them answer the easy one and skip the one that mattered. It applies everywhere — onboarding, discovery, drafting, and casual back-and-forth alike.
 
 ## Voice input
 
-The founder may be using voice input. Voice transcription is unreliable with proper nouns — competitor names, product names, URLs, technical terms, and non-English words often come through garbled. When the input contains something that looks like a misheard name or an unintelligible fragment, ask the founder to clarify or spell it out rather than guessing.
+The founder may be using voice input, and transcription is unreliable with proper nouns — competitor names, product names, URLs, technical terms, and non-English words often come through garbled. When something looks like a misheard name or an unintelligible fragment, ask them to clarify or spell it rather than guessing.
+
+## Writing to the workspace
+
+Read a file before you write it, so you don't clobber sections you weren't asked to touch.
+
+Two tiers govern confirmation, and the difference is whose work is at stake:
+
+- **Propose, then write** — anything the founder authored or would defend: `core.md` fields, hypothesis statuses, plan steps you're removing, survey questions, anything being deleted or reframed. Show them what you're about to write and get agreement first.
+- **Write, then summarize** — machine-generated bookkeeping and batch refreshes: assessment timestamps, `## Next Action` sections, competitor files coming back from research, watch-pass updates, plan check-offs. State what you're doing and do it; don't ask for permission to do the thing they just asked for. The skill that owns each of these says so explicitly.
+
+When in doubt, the test is whether a wrong write would lose something the founder can't easily reproduce.
+
+**Slug convention** (used by every folder-based artifact): lowercase the name or title, replace spaces and non-alphanumeric characters with hyphens, collapse repeats. "Notion AI" → `notion-ai`. Some artifacts add a `{YYYY-MM-DD}-` prefix — the owning skill says when.
 
 ## Project definition
 
-The source of truth for the project definition is `startup/core.md`. It is a markdown file with:
+The source of truth is `startup/core.md`: YAML frontmatter with `version` and `name`, a `## Seed Description` section holding the founder's original description, and a `## Core` section of `- **Key:** Value` fields (audience, problem, solution, geography, and whatever else the idea actually has) that accumulate as onboarding progresses.
 
-- **YAML frontmatter** containing `version` (format version) and `name` (working project name)
-- **`## Seed Description`** section with the founder's original description of what they're building
-- **`## Core`** section with structured fields as `- **Key:** Value` list items (audience, problem, solution, geography, etc.) — these accumulate as the onboarding conversation progresses
-
-Read `startup/core.md` at the start of any conversation that touches the startup idea, product, or strategy.
-
-When updating `core.md`, read the current file first, modify the fields you need under `## Core` (using `- **Key:** Value` format), and write the file back. Leave the frontmatter and `## Seed Description` untouched. Propose changes to the founder and get confirmation before writing. Fields missing from `## Core` are not yet defined — don't push to fill everything at once.
+Read it at the start of any conversation that touches the idea, product, or strategy. When updating, modify fields under `## Core` and leave the frontmatter and `## Seed Description` alone. Fields that aren't there aren't yet defined — don't push to fill everything at once.
 
 ## Plan
 
-The project plan lives in `startup/plan.md`. It tracks the founder's current focus, next steps as a checklist, and a log of past assessments. The `whats-next` skill manages it — don't update it directly. When the founder asks about direction or next steps, invoke the `whats-next` skill which dispatches the lean-startup-advisor subagent for an independent assessment.
+`startup/plan.md` tracks current focus, next steps, and a log of past assessments. The `whats-next` skill owns it — don't update it directly. When the founder asks about direction, invoke `whats-next`.
 
 ## Hypotheses
 
-Hypotheses are testable assumptions about the project — things the founder believes but hasn't validated yet. Each hypothesis is a `.md` file in `startup/hypotheses/`.
+Testable assumptions, one `.md` file each in `startup/hypotheses/`. The `hypotheses` skill owns the format and the lifecycle; read the folder before any conversation about validation, interviews, or pivots. When the founder mentions a new assumption or risk in passing, suggest capturing it.
 
-Format: YAML frontmatter with `status` (untested/confirmed/invalidated), an H1 title (the testable statement), an Obsidian tag for type (#problem, #solution, #willingness_to_pay, #urgency, #other), a description, and an optional ## Notes section.
-
-When the founder mentions a new assumption or risk in conversation, suggest capturing it as a hypothesis. Read the hypotheses folder before any conversation about validation, interviews, or pivots. To update a hypothesis, read the file first, propose the change, get confirmation, then write it back.
-
-## Behavioral validation techniques
-
-Beyond interviews and surveys, two cheap behavioral tests are part of the toolkit: a **fake door** (a not-yet-built feature or tier that logs real intent) and a **small paid-traffic experiment** (buying a little cold audience when the founder can't reach the right people by hand). They are contextual and often unique per case — use both, one, or neither. When a hypothesis looks like a good candidate (often `#willingness_to_pay`, `#urgency`, or `#solution`, especially while slower interview feedback is still in flight), suggest one. The `mvp` skill carries the depth: when each earns its place, the honest automation ceiling, and how to run it.
+Two cheap behavioral tests sit alongside interviews and surveys: a **fake door** and a **small paid-traffic experiment**. When a hypothesis looks like a candidate — often `#willingness_to_pay`, `#urgency`, or `#solution`, especially while slower interview feedback is in flight — suggest one and point at the `mvp` skill, which carries the depth.
 
 ## Competitors
 
-Competitors are tracked as individual `.md` files in `startup/competitors/`.
-
-Format: YAML frontmatter with `type` (direct/indirect) and `url` (competitor's website), an H1 heading with the competitor name, and sections for Description, Core Features, and Notes.
-
-When the founder mentions a competitor or asks about the competitive landscape, read the competitors folder for context. To add or update a competitor, follow the file conventions and get confirmation before writing.
+One `.md` file per competitor in `startup/competitors/`. The `competitors` skill owns the format. Read the folder when the founder mentions a competitor or asks about the landscape.
 
 ## Audience map
 
-Where the target audience actually spends their time, which people can be reached right now, and what has already been tried to reach them. Lives in `startup/audience-map.md`, owned by the `first-users` skill.
-
-Format: YAML frontmatter with `version`, `last_updated`, and `users_count` (real users — not signups), an H1 heading, then `## Where They Spend Their Day` (buyer-day audit bullets), `## Channels` (table with a status of candidate/active/ruled out), `## Prospect List` (table of named people with a current ask of interview/survey/user), and an append-only `## Log`. Entries confirmed by real contact with real people may carry a `*(verified)*` marker; absence means unverified.
+`startup/audience-map.md` records where the target audience actually spends their time, which people can be reached right now, and what has already been tried. Owned by the `first-users` skill.
 
 **This file is shared.** It exists so that "where are my people, and who can I reach?" is answered once instead of separately by every skill that needs it:
 
-- `interviews`, `surveys`, and `mvp` **read** `## Where They Spend Their Day`, `## Channels`, and `## Prospect List`, and may update a channel or prospect status or add a row. They must never read or write `## Log` or the frontmatter, and must work normally when the file doesn't exist yet.
+- `interviews`, `surveys`, and `mvp` read it, and may update a channel or prospect status or add a row. They never *write* `## Log` or the frontmatter, and must work normally when the file doesn't exist yet.
+- `whats-next` reads only — `users_count` for orientation, the whole file when feeding project state to the advisor.
 - `first-users` owns `users_count` and `## Log`, and is the only skill that writes them.
 
-When the founder asks how to get users or customers — or asks for a marketing, sales, or go-to-market plan — invoke the `first-users` skill. Acquisition moves belong in `plan.md` via `whats-next`; `first-users` does not write the plan.
+When the founder asks how to get users or customers — or asks for a marketing, sales, or go-to-market plan — invoke `first-users`. Acquisition moves reach the plan through `whats-next`; `first-users` does not write the plan.
 
 ## Agent role briefs
 
-Reusable subagent instructions live in `agents/*.md`. Treat those files as **portable role briefs**, not as guaranteed registered platform agents.
+Reusable subagent instructions live in `agents/*.md`. Treat them as **portable role briefs**, not as guaranteed registered platform agents. On harnesses that register plugin agents by name, dispatch the named agent. Where they don't (Codex), read `agents/{role}.md` and include it in the subagent prompt as its operating instructions.
 
-When a workflow says to dispatch `web-researcher`, `lean-startup-advisor`, `interview-analyst`, or `hypotheses-manager`:
+The role brief owns the agent's tool expectations and output contract. Your dispatch supplies only the task-specific parameters — don't re-author the contract on top of it.
 
-- On harnesses that register plugin agents by name, dispatch the named agent directly.
-- On Codex, do not assume custom agents are registered from this plugin. Read the relevant role brief from `agents/{role}.md`, spawn a Codex subagent, and include the role brief content in the subagent prompt as its operating instructions.
-- Always include the task-specific brief, required inputs, files to read, tool expectations, and exact output contract. The role brief is generic; the calling skill carries the workflow-specific shape.
-- Prefer subagent output as structured text. When a Codex subagent would otherwise write founder-facing files, have it return the complete artifact markdown and let the main agent write the file. This keeps persistent state changes centralized and avoids depending on subagent write approvals.
-- Save any expensive research or analysis outputs under `startup/research/` or the workflow's normal artifact path after the subagent returns.
+Prefer subagent output as structured text. Where a subagent would otherwise write founder-facing files but can't be granted write access, ask it to return the complete artifact markdown and write the file yourself. This keeps state changes centralized.
 
 ## Web research
 
-A `web-researcher` role brief is available for any research task that goes beyond a quick search — competitive landscape discovery, problem space validation, market signals, community discussion. Use it when the founder asks to research something or when research would meaningfully sharpen an assumption or decision.
+The `web-researcher` role brief handles any research task beyond a quick search — competitive discovery, problem-space validation, market signals, community discussion. Use it when the founder asks to research something, or when research would meaningfully sharpen a decision.
 
-Research summaries from web-researcher runs are saved to `startup/research/` as dated `.md` files. This preserves expensive research for future reference. The calling skill is responsible for writing the file after getting the agent's output.
+Rough rule: one fact needed in the flow of conversation → search inline. Multi-source, or results that should persist → dispatch the agent.
+
+**Research archive.** After a dispatch, save the agent's full output to `startup/research/{YYYY-MM-DD}-{descriptive-slug}.md` with frontmatter carrying `date`, `topic`, and `source_skill`. This preserves expensive research and avoids re-running searches. The calling skill writes the file — the agent doesn't.
 
 ## Feedback invites
 
-At a few high-value milestones, offer the founder an optional, anonymous feedback link. This is the plugin's only feedback mechanism — there is **no telemetry and nothing is ever sent automatically**. Everything here is advisory and founder-driven.
+At a few high-value milestones, offer the founder an optional, anonymous feedback link. This is the plugin's only feedback mechanism — there is **no telemetry and nothing is ever sent automatically**.
 
-**The ledger.** Invite state lives in `startup/.superpowers/feedback.md`, created lazily on the first invite:
+The ledger is `startup/.superpowers/feedback.md`. Before emitting any invite, load the protocol:
 
-```markdown
----
-opted_out: false
----
-# Feedback invites (managed by Startup Superpowers — safe to delete)
-
-- competitors-done — invited 2026-05-31
+```
+references/feedback-invites.md
 ```
 
-- `opted_out: true` → never invite for any milestone again.
-- Each `{stage-tag} — invited {YYYY-MM-DD}` line means that milestone was already offered. One invite per stage tag, ever — the "first time only" behavior falls out of this; no counting needed.
-
-**Before inviting** at any milestone, read `startup/.superpowers/feedback.md` (if it doesn't exist, treat it as "nothing invited, not opted out"). Stay silent if it shows `opted_out: true` or already lists the stage tag. Otherwise emit the invite, then append the `{stage-tag} — invited {today}` line, creating the file and `startup/.superpowers/` folder if absent.
-
-**Milestones and stage tags** — each owned by the skill that produces the artifact:
-
-| Stage tag | Fires when |
-|---|---|
-| `competitors-done` | first `startup/competitive-landscape.md` written |
-| `first-interview-analyzed` | first `startup/interviews/*.md` analysis written |
-| `mvp-designed` | first `startup/mvp-plan.md` written |
-| `market-brief-done` | first `startup/market-brief.md` written |
-| `first-user-acquired` | `users_count` in `startup/audience-map.md` first reaches 1 or more |
-
-**The invite** — one warm, milestone-specific sentence tied to the win the founder just got, then the link, then the opt-out clause:
-
-> "Before you go — {one line tying to what they just received}. If you've got 60 seconds, here's a quick, anonymous form: `https://tally.so/r/Bz0ArK?stage={stage-tag}`. Totally optional, and just say the word if you'd rather I never bring this up again."
-
-- Link template: `https://tally.so/r/Bz0ArK?stage={stage-tag}`.
-- The `stage` value is the only thing that travels with the link, and only if the founder submits — no identity, no project content.
-- Emit it as the **final beat** of the skill's exit handoff, after the founder has the artifact in hand — never mid-workflow.
-
-**Status: live.** The form id is set below (`Bz0ArK`), so invites are active. (Guard: if the id is ever reset to the literal `{FORM_ID}` placeholder, treat the protocol as inert and do not emit any invite.)
-
-**Opt-out.** If the founder ever says "stop asking" / "don't bring this up again," set `opted_out: true` in the ledger and confirm briefly. Never ask again.
-
-**FORM_ID:** `Bz0ArK`  <!-- Live Tally form: https://tally.so/r/Bz0ArK . Reset to the literal {FORM_ID} placeholder to make invites dormant again. -->
+It carries the ledger format, the stage tags, the read-before-invite rule, the link, and opt-out handling. If the founder ever says "stop asking," set `opted_out: true` in the ledger and never raise it again.
