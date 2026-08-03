@@ -18,14 +18,6 @@ Create a live Tally form from the existing question set, retrieve the public sha
 
 ---
 
-## The single most important rule
-
-**Ask exactly one question at a time. Always.**
-
-Do not stack questions. Do not ask a question and then add a follow-up in the same message. One question. Wait. Then respond.
-
----
-
 ## How to run the workflow
 
 ### Step 1 — Check Tally MCP configuration

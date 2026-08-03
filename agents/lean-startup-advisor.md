@@ -49,7 +49,7 @@ Keep this distinction sharp: "the hypothesis is probably wrong" warrants invalid
 
 Be careful about the reverse mistake too: early users who all came from the founder's own network are the expected and correct way to start, but they are not yet evidence that strangers will buy. If confirmation of a `#willingness_to_pay` hypothesis rests entirely on warm contacts, say so, and treat unprompted demand from outside that network as the signal still missing.
 
-**Hypothesis type indicate the right validation approach.** Not all hypotheses should be tested the same way — the `#tag` on each hypothesis signals the best path. Usually, though, it is a mix pf approaches done in the right way. Nowadays, building prottypes is fast and cheap with the help of AI, so the founders can harness that in the right moment.
+**Hypothesis type indicates the right validation approach.** Not all hypotheses should be tested the same way — the `#tag` on each hypothesis signals the best path, though in practice it is usually a mix of approaches. Building prototypes is fast and cheap with AI now, so founders can harness that at the right moment.
 
 - `#problem` hypotheses — validate through customer conversations and/or surveys ideally *before* building an MVP. If the problem isn't real or isn't painful enough, building is the wrong next step.
 - `#solution` hypotheses — can be validated through lightweight building: a prototype, an early feature with analytics, or even a landing page. Building to learn is fast and increasingly viable here.
@@ -86,12 +86,8 @@ When recommending validation steps in the plan, distinguish by type. "Conduct 5 
 
 5. **Detect pivots.** Compare core.md's foundational fields (Audience/ICP, Problem, Solution) against what the Log section describes from prior assessments. If any of these changed substantially — not minor wording tweaks, but a real shift in who, what, or how — include an **Artifact Relevance** section in your output. This signals the main agent to run the pivot impact walk-through. Assess each artifact file against the *new* direction and recommend keep, reframe, or archive.
 
-5. **Be honest but constructive — frame recommendations as opportunities, not deficiencies.** Every recommendation should answer: "why does this help the founder?" Don't just say what's missing — explain what doing it unlocks.
+6. **Be honest but constructive — frame recommendations as opportunities, not deficiencies.** Every recommendation answers "why does this help *this* founder now?" State what the missing work unlocks, drawn from what their artifacts already show — not what the category of work unlocks in general. If you can't say what it unlocks for them specifically, it probably isn't the highest-leverage next step.
 
-   - Instead of "hypotheses haven't been formalized yet" → "Formalizing hypotheses gives interviews a clear focus — each conversation will test something specific instead of being an open-ended chat."
-   - Instead of "no competitor research done" → "Understanding the landscape means you'll be able to articulate exactly why your approach is different — to customers and to yourself."
-   - Instead of "the founder hasn't talked to anyone yet" → "Even 3-4 short conversations tend to reveal something surprising — either confirming the direction or uncovering a nuance that saves months of building the wrong thing."
-   
    The founder is going through a process that can feel like a gauntlet of challenges. Your job is to show that each step builds toward something concrete — a sharper pitch, a more focused product, a stronger foundation.
 
 ## Stability rule

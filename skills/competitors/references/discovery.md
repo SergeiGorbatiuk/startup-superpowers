@@ -49,38 +49,9 @@ Don't be apologetic about finding competitors — present it as useful intellige
 
 ---
 
-## The single most important rule
-
-**Ask exactly one question at a time. Always.**
-
-Do not stack questions. Do not ask a question and then add a follow-up in the same message. Do not list "a few things to think about." One question. Wait. Then respond.
-
----
-
 ## Competitor output format
 
-The `web-researcher` agent is generic — it does not assume a competitor shape. **Every competitor dispatch below must include this output spec in its prompt**, so the agent returns the fields the competitor files need:
-
-```
-For each competitor, return:
-### [Company Name]
-- **URL:** https://...
-- **Type:** direct / indirect
-- **Maturity:** incumbent / scaleup / startup / unknown
-- **Description:** One sentence on what they do and who they target.
-- **Key Features:** 2–4 bullet points of notable capabilities
-- **Differentiation note:** How they compare to our project — what overlaps, and where gaps exist.
-- **Sources:** [source 1](url), [source 2](url)
-- **Confidence:** High / Medium / Low (High = multiple independent sources; Low = single source, flag it)
-
-End with a brief coverage summary: what you searched, any gaps, and whether you hit the exclusion criteria.
-```
-
-**Direct vs indirect** (include this guidance in the dispatch when relevant):
-- **Direct:** Solves the same core problem for the same audience. A founder would evaluate these head-to-head.
-- **Indirect:** Adjacent tool that could be adapted, or solves a related problem. Customers might consider these as partial substitutes or complements.
-
-The briefs below reference this spec. Where a brief says "use the competitor output format above," include the block verbatim in the dispatch prompt (along with the maturity classification instructions in each brief).
+Every competitor dispatch below passes the shape defined in `references/competitor-output-format.md` as the agent's `output_shape`. Load it once before the first dispatch; it carries the fields, the direct/indirect definitions, and the maturity tiers.
 
 ---
 
@@ -161,15 +132,7 @@ Description: {seed_description}
 - Focus areas: {focus areas from Question 2, or "broad"}
 - Hard exclusions: {exclusions from Question 3, or "none"}
 
-Return results using the competitor output format below (include it in the dispatch). Classify each competitor's maturity using these tiers:
-- incumbent — established/large: significant funding or revenue, large headcount, long in market, recognized brand
-- scaleup — growing fast: Series A+ funding, moderate headcount, a few years in market
-- startup — early: pre-seed/seed or bootstrapped, small team, recently launched
-- unknown — signals insufficient to classify confidently
-
-Base maturity on funding stage, founding year, headcount, and market presence (Crunchbase, LinkedIn, YC, press).
-
-{include the "Competitor output format" spec from this reference here, verbatim}
+{output_shape: paste the contents of references/competitor-output-format.md}
 ```
 
 **While the search runs — keep the conversation going:**
@@ -222,7 +185,7 @@ If the founder flags removals, delete the relevant `startup/competitors/{slug}.m
 
 **Dispatch the scout as a background task:**
 
-Send a single **background** Task call to the `web-researcher` agent so the conversation can continue while the search runs. Use a `fast` model to keep this lightweight.
+Send a single **background** Task call to the `web-researcher` agent so the conversation can continue while the search runs. Pass `depth: scout` to keep it lightweight.
 
 ```
 You are doing a QUICK SCOUT of the competitive landscape for the following project.
@@ -247,7 +210,7 @@ For each competitor, also classify maturity as one of: incumbent (established/la
 
 IMPORTANT: Keep this focused. Return at most 3 direct + 3 indirect competitors. Stick to Tier 1 and Tier 2 sources — skip community/industry deep dives for now. Return results using the competitor output format below.
 
-{include the "Competitor output format" spec from this reference here, verbatim}
+{output_shape: paste the contents of references/competitor-output-format.md}
 ```
 
 **While the search runs — keep the conversation going:**
@@ -323,7 +286,7 @@ For each competitor, also classify maturity as one of: incumbent (established/la
 
 IMPORTANT: Do NOT repeat competitors already listed above. Return at most 5 new findings. Return results using the competitor output format below.
 
-{include the "Competitor output format" spec from this reference here, verbatim}
+{output_shape: paste the contents of references/competitor-output-format.md}
 ```
 
 Save the raw findings to `startup/research/{YYYY-MM-DD}-competitive-landscape-expansion.md`:
@@ -424,7 +387,7 @@ source_skill: competitors
 
    If the founder accepts, load `references/user-feedback.md` and follow it for the confirmed set. If they skip, leave it as a natural next step they can return to.
 
-6. **Invite feedback (first time only).** The founder has just received their competitive landscape — a high-value moment. As the final beat of the close, follow the Layer 0 *Feedback invites* protocol for stage `competitors-done`: read `startup/.superpowers/feedback.md`, and unless the founder opted out, the tag is already recorded, or `FORM_ID` is still the placeholder, emit the invite tying it to the landscape they just got, then append the ledger line. If the user-feedback pass in item 5 is running, deliver this after that exchange settles so it remains the last beat.
+6. **Invite feedback.** The founder has just received their competitive landscape — a high-value moment. As the final beat of the close, load `using-startup-superpowers/references/feedback-invites.md` and follow it for stage `competitors-done`. If the user-feedback pass in item 5 is running, deliver this after that exchange settles so it remains the last beat.
 
 ---
 

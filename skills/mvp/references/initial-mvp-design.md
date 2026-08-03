@@ -20,14 +20,6 @@ Produce `startup/mvp-plan.md` — specific enough that someone could build from 
 
 ---
 
-## The single most important rule
-
-**Ask exactly one question at a time. Always.**
-
-Do not stack questions. Do not ask a question and then add a follow-up in the same message. Do not list "a few things to think about." One question. Wait. Then respond.
-
----
-
 ## What you know about MVPs — apply this throughout
 
 These are not rules to read aloud. They are the lens through which you evaluate every proposal:
@@ -238,4 +230,4 @@ The MVP is a learning instrument, not the finish line. Close with the single con
 
 ## Feedback invite (first time only)
 
-Once `startup/mvp-plan.md` is written and the close above is delivered, follow the Layer 0 *Feedback invites* protocol for stage `mvp-designed`: read `startup/.superpowers/feedback.md`, and unless the founder opted out, the tag is already recorded, or `FORM_ID` is still the placeholder, emit the invite tying it to the MVP plan they just shaped, then append the ledger line. Deliver it as the final beat, after the next-steps mention.
+Once `startup/mvp-plan.md` is written and the close above is delivered, load `using-startup-superpowers/references/feedback-invites.md` and follow it for stage `mvp-designed`. Deliver it as the final beat, after the next-steps mention.

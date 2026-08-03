@@ -21,14 +21,6 @@ The script is organized around **topics to explore**, not a fixed list of questi
 
 ---
 
-## The single most important rule
-
-**Ask exactly one question at a time. Always.**
-
-Do not stack questions. Do not ask a question and then add a follow-up in the same message. Do not list "a few things to think about." One question. Wait. Then respond.
-
----
-
 ## How to run the conversation
 
 ### Opening
